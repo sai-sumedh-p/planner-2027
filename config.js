@@ -4,6 +4,6 @@
 // Security rules in supabase/schema.sql, so only your signed-in account can read it.
 // Leave both empty to use the planner offline on a single device.
 window.PLANNER_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://wettcspsapnoypbfwgbu.supabase.co',
+  supabaseAnonKey: 'sb_publishable_09KZ2vPqhMMnSrjKDMdPMg_TRk9uQxd'
 };
