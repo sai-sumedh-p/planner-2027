@@ -1,0 +1,52 @@
+// Planner 2027 — service worker: makes the app open instantly and work offline.
+// Your planner data is never cached here (it lives in the browser and in Supabase).
+const CACHE = 'planner-2027-v1';
+const SHELL = [
+  './',
+  './index.html',
+  './config.js',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+const putInCache = (req, res) => {
+  if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  return res;
+};
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Never cache the database / auth API.
+  if (/supabase\.(co|in)$/.test(url.hostname)) return;
+
+  // App files: try the network first so updates show up, fall back to the cache offline.
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req).then(res => putInCache(req, res))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // The sync library from the CDN: cache it so the app still boots offline.
+  if (url.hostname === 'cdn.jsdelivr.net') {
+    event.respondWith(caches.match(req).then(r => r || fetch(req).then(res => putInCache(req, res))));
+  }
+});

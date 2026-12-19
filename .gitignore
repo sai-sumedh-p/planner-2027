@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.log
+# Personal exports — never commit your data
+planner-2027-backup-*.json
