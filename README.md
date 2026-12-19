@@ -1,88 +1,162 @@
+<div align="center">
+
+<img src="icons/icon-192.png" width="88" alt="Planner 2027 logo">
+
 # Planner 2027
 
-A personal planner for days, weeks and the whole of 2027: priorities, schedule, habits, classes and deadlines, projects, focus timer, money, diet, medication, gym and goals.
+**Your day, semester and year in one app.**<br>
+A free, open-source planner for students: priorities, classes and deadlines, projects, a focus timer, budget, diet, medication, gym and habits.
 
-- **Frontend:** one `index.html` (plain HTML/CSS/JS, no build step), installable on your phone as an app.
-- **Backend:** [Supabase](https://supabase.com), a hosted Postgres database with login and live updates. It keeps your phone and laptop in sync.
-- **Hosting:** GitHub Pages (free).
+[**Open the app →**](https://sai-sumedh-p.github.io/planner-2027/) &nbsp;·&nbsp; [Deploy your own](#deploy-your-own) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Privacy](#privacy--security)
 
-## Files
+![License: MIT](https://img.shields.io/badge/license-MIT-orange)
+![No build step](https://img.shields.io/badge/build-none-brightgreen)
+![Works offline](https://img.shields.io/badge/offline-yes-blue)
+![Installable PWA](https://img.shields.io/badge/PWA-installable-purple)
 
-| File | What it is |
+<br>
+
+<img src="docs/screenshots/today.jpg" alt="Today dashboard" width="900">
+
+</div>
+
+---
+
+## Why
+
+Most planners only cover tasks. Student life also means classes, deadlines, group projects, money, food, the gym and sleep. Planner 2027 puts all of it on one calm dashboard. It opens instantly, works offline, installs on your phone like an app and costs nothing.
+
+**Try it now:** open the [live app](https://sai-sumedh-p.github.io/planner-2027/). It works straight away in your browser with no account: your data is saved on your device and never leaves it.
+
+<div align="center">
+<img src="docs/screenshots/phones.png" alt="Planner 2027 on a phone" width="760">
+</div>
+
+## Features
+
+| | |
 | --- | --- |
-| `index.html` | The whole app |
-| `config.js` | Your Supabase project URL and public key, for sync |
-| `supabase/schema.sql` | Database table and security rules. Run once in Supabase |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Make it installable and let it work offline |
+| **☀️ Today** | A daily progress ring, top 3 priorities, a time-blocked plan (your classes appear automatically), a brain-dump sorter that turns "dentist tue 4pm" into a calendar entry, water, sleep, movement, mood, energy and stress |
+| **📅 Week** | Seven-day view with classes, due dates, workouts and habit dots. Type "Gym Thu 7am" and it lands on Thursday |
+| **🎓 Study** | Courses and timetable, assignments and exams sorted by urgency, a GPA estimate, project boards (to do / doing / done) and a Pomodoro focus timer that logs time per subject |
+| **💸 Money** | Type "12.50 lunch with Sam" and it picks the category. Monthly budgets, where your money went, daily spending chart, a safe-to-spend-today figure, bills and subscriptions, savings goals |
+| **❤️ Health** | Diet plan with calorie and protein targets, a food log, medication schedule with refill alerts, a weekly gym split with sets, reps and personal records, and a weight trend |
+| **🎯 2027** | Word of the year, a life-balance wheel, goals broken into steps, and a 365-day heatmap of your year |
+| **📝 Notes** | A distraction-free scratchpad plus searchable, pinnable notes |
+| **🎨 Me** | 8 themes (dark and light), custom colors, glass blur and corner radius, daily targets, show or hide any card |
 
-## Setup (about 15 minutes, once)
+Also included:
 
-### 1. Create the backend (Supabase)
+- **Sync:** optional cloud sync between your phone and laptop (Supabase). If you edit different things on two devices while offline, both edits are kept.
+- **Installable:** add it to your home screen and it opens full-screen like a native app.
+- **Offline-first:** it works without internet, and changes sync when you're back online.
+- **Backups:** one-click JSON export and import.
+- **Private by design:** no tracking, no ads, no analytics.
 
-1. Sign up at <https://supabase.com> and click **New project** (the free plan is enough). Pick a region close to you and save the database password somewhere safe.
-2. When the project is ready, open **SQL Editor → New query**, paste everything from `supabase/schema.sql`, and click **Run**.
-3. Open **Authentication → Sign In / Providers → Email**:
-   - Leave **Email** enabled.
-   - Optional: turn off **Confirm email** if you don't want to click a confirmation link.
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
 
-### 2. Connect the app
+| Study | Money |
+| --- | --- |
+| <img src="docs/screenshots/study.jpg" alt="Study tab"> | <img src="docs/screenshots/money.jpg" alt="Money tab"> |
 
-Open **Project Settings → API** (or **Connect**) in Supabase and copy:
+| Health | 2027 |
+| --- | --- |
+| <img src="docs/screenshots/health.jpg" alt="Health tab"> | <img src="docs/screenshots/year.jpg" alt="Year overview"> |
 
-- **Project URL**, like `https://abcd1234.supabase.co`
-- **anon / public key**, a long string starting with `eyJ` (or a `sb_publishable_…` key)
+| Week | Light theme |
+| --- | --- |
+| <img src="docs/screenshots/week.jpg" alt="Week view"> | <img src="docs/screenshots/light.jpg" alt="Warm Paper theme"> |
 
-Paste both into `config.js`:
+</details>
 
-```js
-window.PLANNER_CONFIG = {
-  supabaseUrl: 'https://abcd1234.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOi...'
-};
+## Use it on your phone
+
+1. Open the app link in **Safari** (iPhone) or **Chrome** (Android).
+2. **iPhone:** Share → **Add to Home Screen**. **Android:** ⋮ → **Install app**.
+3. Open it from your home screen. It runs full-screen and works offline.
+
+Without an account, each device keeps its own data. To keep your phone and laptop in sync, [deploy your own copy](#deploy-your-own). It's free and takes about 15 minutes.
+
+## Deploy your own
+
+You get your own copy of the site and your own private database. Nobody else, including the author of this repo, can see your data.
+
+### 1. Fork and host (2 minutes)
+
+1. Click **Fork** at the top of this page.
+2. In your fork, go to **Settings → Pages → Deploy from a branch**, then choose **main** and **/ (root)**.
+3. Your planner is live at `https://<your-username>.github.io/planner-2027/`.
+
+It already works at this point, with data saved on each device separately.
+
+### 2. Add sync (about 10 minutes, optional)
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor → New query**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+3. Go to **Authentication → URL Configuration** and set **Site URL** to your GitHub Pages address.
+4. In **Project Settings → API Keys**, copy the **Project URL** and the **Publishable key**. Put both in [`config.js`](config.js) in your fork:
+
+   ```js
+   window.PLANNER_CONFIG = {
+     supabaseUrl: 'https://your-project.supabase.co',
+     supabaseAnonKey: 'sb_publishable_...'
+   };
+   ```
+
+5. Open your site and go to **Me → Account & Sync → Create account**. Then sign in with the same details on your phone.
+6. Recommended: in **Authentication → Sign In / Providers**, turn off **Allow new users to sign up** so only you can use your project.
+
+> **Never** put the `secret` / `service_role` key in this project. The publishable key is designed to be public; the database rules make sure each account can only reach its own data.
+
+## Privacy & security
+
+- **Your planner data is never stored in this repository.** It lives on your device (browser storage) and, if you turn on sync, in **your own** Supabase project.
+- **Row Level Security:** every account can only read and write its own row ([`supabase/schema.sql`](supabase/schema.sql)). Signed-out requests are refused.
+- **Size cap:** each account's data is capped at 5 MB, so no single account can fill a free-tier database.
+- **No trackers, analytics, ads or third-party fonts.** The only outside requests are to your Supabase project and, when sync is on, to the CDN that serves the Supabase client library.
+- Found a security issue? See [SECURITY.md](SECURITY.md).
+
+## How it's built
+
+| | |
+| --- | --- |
+| **Frontend** | One `index.html`: plain HTML, CSS and JavaScript, with no framework and no build step |
+| **Storage** | `localStorage` first (instant and offline), then synced to Supabase Postgres as one JSON document per user |
+| **Sync** | Every piece of data carries a last-changed time, so offline edits from two devices merge piece by piece. Optimistic version checks catch simultaneous saves, and Supabase Realtime pushes changes to your other devices within seconds |
+| **PWA** | `manifest.webmanifest` plus `sw.js` (network-first for app files, cache fallback when offline) |
+| **Hosting** | GitHub Pages |
+
+```
+planner-2027/
+├── index.html            # the whole app
+├── config.js             # your Supabase URL + publishable key (optional)
+├── manifest.webmanifest  # install metadata
+├── sw.js                 # offline support
+├── icons/                # app icons
+├── supabase/schema.sql   # database table + security rules
+└── docs/                 # screenshots and the link-preview image
 ```
 
-> The anon key is designed to be public. The Row Level Security rules from step 1 make sure only your signed-in account can read or change your data. **Never** put the `service_role` key anywhere in this project.
+To run it locally, open `index.html` in a browser, or serve the folder (for example with `python -m http.server`) so offline support can register.
 
-### 3. Host it on GitHub Pages
+## Roadmap
 
-1. Create a new repository on GitHub, for example `planner-2027`. Free accounts need it to be **Public** for Pages. Only the code is public: your planner data lives in Supabase.
-2. Push this folder to it (see the commands below).
-3. On GitHub, go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, pick **main** and **/ (root)**, then save.
-4. After a minute your app is live at `https://<your-username>.github.io/planner-2027/`.
+- [ ] Calendar export (.ics) for classes and deadlines
+- [ ] Reminders and notifications for meds and deadlines
+- [ ] Charts for mood, sleep and spending trends over months
+- [ ] CSV import from bank statements
+- [ ] More languages
 
-```bash
-git remote add origin https://github.com/<your-username>/planner-2027.git
-git push -u origin main
-```
+Have an idea? [Open a feature request](../../issues/new/choose).
 
-### 4. Supabase redirect URL
+## Contributing
 
-In Supabase, go to **Authentication → URL Configuration** and set **Site URL** to your GitHub Pages address. Email links (confirm account, reset password) then open your planner.
+Contributions are welcome, from typo fixes to new features. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-### 5. Sign in on every device
+## License
 
-1. Open the site on your **laptop**, go to **Me → Account & Sync**, and choose **Create account** (email and password). Do this first on the device that has your real data.
-2. Open the same link on your **phone** and sign in with the same email and password. The phone downloads your planner.
-3. Optional: once your account exists, turn off **Allow new users to sign up** in Supabase (Authentication → Sign In / Providers) so nobody else can create accounts on your project.
+[MIT](LICENSE): free to use, change and share.
 
-### 6. Install it on your phone
-
-- **iPhone (Safari):** Share → **Add to Home Screen**
-- **Android (Chrome):** ⋮ menu → **Install app** (or **Add to Home screen**)
-
-It opens full-screen like a normal app and works offline. Changes sync when you're back online.
-
-## How sync works
-
-- Everything is saved on the device first, so the app is instant and works offline. Changes are uploaded about a second later.
-- Other signed-in devices get the update within seconds, either through a live connection or when you reopen the app.
-- Each item (an expense, a task, a habit tick, one day's water count and so on) remembers when it last changed. If you edit different things on two devices while one is offline, both edits are kept. If you edit **the same thing** on both, the newer edit wins.
-- The status chip at the top right shows **Synced**, **Syncing…**, **Offline · saved** or **Sync issue**. Click it to sync right away.
-
-## Updating the app
-
-Edit `index.html`, commit and push. GitHub Pages redeploys in about a minute, and devices pick up the new version the next time they open the app.
-
-## Backups
-
-**Me → Export backup** downloads everything as JSON. **Import backup / setup file** restores a backup or applies a setup file (for example one prepared with your goals, courses, budget, meals and workouts).
+<div align="center"><sub>Made with care for students who juggle a lot. ⭐ Star the repo if it helps you.</sub></div>

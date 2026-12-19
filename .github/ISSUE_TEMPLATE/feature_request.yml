@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an idea for Planner 2027
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would make your planning easier?
+      description: Describe the problem or situation, e.g. "I keep forgetting lab report deadlines…"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How might it work? Sketches and screenshots of other apps are welcome.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app?
+      options: [Today, Week, Study, Money, Health, 2027 goals, Notes, Themes / Me, Sync, Something new]

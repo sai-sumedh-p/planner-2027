@@ -39,3 +39,9 @@ begin
 exception
   when duplicate_object then null;
 end $$;
+
+-- Size limit: each account's planner can be at most ~5 MB, so no single
+-- account can fill a free-tier database.
+alter table public.planner_state drop constraint if exists planner_state_size_limit;
+alter table public.planner_state
+  add constraint planner_state_size_limit check (octet_length(data::text) <= 5000000);

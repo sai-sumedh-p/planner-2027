@@ -13,6 +13,16 @@
 <script src="config.js"></script>
 <meta name="theme-color" content="#141110">
 <title>Planner 2027</title>
+<meta name="description" content="A free, open-source planner for students: priorities, classes &amp; deadlines, projects, focus timer, budget, diet, meds, gym and habits. Works offline, installs on your phone, syncs across devices.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planner 2027 — plan your day, semester and year">
+<meta property="og:description" content="Free &amp; open source: study, money, health and habits in one app. Works offline and installs on your phone.">
+<meta property="og:url" content="https://sai-sumedh-p.github.io/planner-2027/">
+<meta property="og:image" content="https://sai-sumedh-p.github.io/planner-2027/docs/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sai-sumedh-p.github.io/planner-2027/docs/og-image.png">
 <style>
 :root{
   --bg:#141110;--bg2:#241812;--surface:rgba(42,34,30,.58);--surface-border:rgba(255,255,255,.08);
@@ -25,6 +35,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
+html{color-scheme:dark;scrollbar-color:color-mix(in srgb,var(--text) 22%,transparent) transparent}
+html[data-light="1"]{color-scheme:light}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
   color:var(--text);font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased;
@@ -289,6 +301,8 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 .gp-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:8px}
 .gp-h span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gp-h b{font-size:12px;color:var(--muted)}
+.card a{color:var(--accent);text-decoration:none;font-weight:600}
+.card a:hover{text-decoration:underline}
 .link{border:0;background:none;color:var(--accent);font-weight:650;cursor:pointer;padding:0;font-size:12.5px;margin-top:10px}
 
 /* ---------- Week ---------- */
@@ -1471,6 +1485,7 @@ function renderMe() {
     <section class="card wide"><div class="card-h"><h3>Data</h3><div class="meta">${SYNC.user ? 'Saved on this device and synced to your account' : 'Saved on this device'}</div></div>
       <div class="row wrap"><button class="btn" data-act="exportJSON">⬇ Export backup (JSON)</button><button class="btn" data-act="importJSON">⬆ Import backup / setup file</button><span class="grow"></span><button class="btn danger" data-act="resetAll">Reset All Data</button></div>
       <p class="hint">Tip: Alt+1…8 switches tabs · Ctrl/⌘+S saves instantly · Ctrl/⌘+Enter sorts the brain dump.</p>
+      <p class="hint">Planner 2027 is free and open source — <a href="https://github.com/sai-sumedh-p/planner-2027" target="_blank" rel="noopener">view it on GitHub</a>.</p>
     </section></div>`;
 }
 
@@ -2880,6 +2895,7 @@ function mergeStates(local, remote) {
 function syncFail(e) {
   console.warn('Sync:', e);
   const msg = (e && (e.message || e.error_description || e.msg)) || String(e);
+  if (e && e.code === '23514') { SYNC.lastError = 'Your planner is over the 5 MB sync limit. Export a backup, then delete old notes or transactions.'; setSync('error'); return; }
   SYNC.lastError = msg;
   setSync(!navigator.onLine || /fetch|network|load failed|timeout/i.test(msg) ? 'offline' : 'error');
 }
@@ -3029,7 +3045,8 @@ function syncCardHTML() {
   } else if (!SYNC.user) {
     body = `<p class="muted" style="margin:0 0 10px;font-size:13px">Sign in with the same account on your phone and laptop and everything stays in sync. Set up on your main device first; a new device takes the cloud copy when it signs in.</p>
       <div class="form-row"><input class="field" id="sbEmail" type="email" autocomplete="email" placeholder="Email" data-enter="syncSignIn" data-fk="sbEmail" aria-label="Email"><input class="field" id="sbPass" type="password" autocomplete="current-password" placeholder="Password" data-enter="syncSignIn" data-fk="sbPass" aria-label="Password"><button class="btn primary" data-act="syncSignInBtn">Sign in</button><button class="btn" data-act="syncSignUp">Create account</button></div>
-      <button class="link" style="margin-top:0" data-act="syncForgot">Forgot password?</button>`;
+      <button class="link" style="margin-top:0" data-act="syncForgot">Forgot password?</button>
+      <p class="hint">Got this link from a friend? Everything already works on this device without an account — your data never leaves it. For sync between your own phone and laptop, <a href="https://github.com/sai-sumedh-p/planner-2027#deploy-your-own" target="_blank" rel="noopener">deploy your own free copy</a>.</p>`;
   } else {
     body = `<div class="row wrap" style="justify-content:space-between;gap:12px"><div style="min-width:0"><div style="font-weight:650">${esc(SYNC.user.email || 'Signed in')}</div><div class="meta" id="syncLine">${syncLineHTML()}</div></div>
       <div class="row"><button class="btn" data-act="syncNow">Sync now</button><button class="btn" data-act="syncSignOut">Sign out</button></div></div>`;
