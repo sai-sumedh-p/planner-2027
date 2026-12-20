@@ -1,6 +1,6 @@
 // Planner 2027 — service worker: makes the app open instantly and work offline.
 // Your planner data is never cached here (it lives in the browser and in Supabase).
-const CACHE = 'planner-2027-v6';
+const CACHE = 'planner-2027-v7';
 const SHELL = [
   './',
   './index.html',
@@ -39,7 +39,8 @@ self.addEventListener('fetch', event => {
   // App files: try the network first so updates show up, fall back to the cache offline.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req).then(res => putInCache(req, res))
+      // cache: 'no-cache' asks the server every time, so a new version shows on the next open (not 10 minutes later).
+      fetch(req, { cache: 'no-cache' }).then(res => putInCache(req, res))
         .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
     );
     return;

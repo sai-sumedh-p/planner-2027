@@ -898,7 +898,11 @@ html[data-light="1"] input.cin[type=time]{color-scheme:light}
 .tk-lists button{font-size:13px;font-weight:550}
 .tk-main{min-height:300px}
 .tgl{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
-.c-todo .tk{padding:6px 4px}
+.c-todo .tk{padding:7px 4px}
+.td-add{display:flex;gap:8px;margin-bottom:8px}.td-add .field{flex:1;min-width:0}
+.td-list{max-height:420px;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.c-todo .tk-a .x{display:none}
+@media (hover:none){.c-todo .tk-a{display:none}}
 @media (max-width:760px){.tk-wrap{grid-template-columns:1fr}.tk-side{position:static;padding:8px}
   .tk-views,.tk-lists{flex-direction:row;overflow-x:auto;scrollbar-width:none}.tk-views button,.tk-lists button{flex:none;padding:7px 11px;font-size:12.5px}
   .tk-ed{margin-left:0}.tk-note{max-width:180px}}
@@ -961,14 +965,14 @@ const mix = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b); return '#' + A.ma
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
 
 const CARDS = [
-  ['header', 'Daily Progress'], ['top3', 'Top 3 Priorities'], ['due', 'Due Soon (Study)'], ['plan', "Today's Plan"], ['dump', 'Clear Your Head'],
+  ['header', 'Daily Progress'], ['top3', 'Top 3 Priorities'], ['due', 'Due Soon (Study)'], ['plan', "Today's Plan"],
   ['checkin', 'Daily Status'], ['meds', 'Meds & Routine'], ['water', 'Water'], ['steps', 'Steps'], ['meals', 'Meals & Diet'], ['sleep', 'Sleep'], ['move', 'Move'], ['workout', 'Workout'],
   ['habits', 'Daily Checklist'], ['atomic', 'Atomic Habits · 30 days'], ['reading', 'Reading'], ['line', 'One Line a Day + Goals'], ['quit', 'Quit Streaks'],
   ['money', 'Money Today'], ['todo', 'Tasks']
 ];
 const CARD_TITLE = Object.fromEntries(CARDS);
 const SECTIONS = [
-  ['focus', 'Focus', ['header', 'top3', 'todo', 'due', 'plan', 'dump']],
+  ['focus', 'Focus', ['header', 'top3', 'due', 'todo', 'plan']],
   ['health', 'Health', ['checkin', 'meds', 'water', 'steps', 'meals', 'sleep', 'move', 'workout']],
   ['mind', 'Habits & Mind', ['habits', 'atomic', 'reading', 'line', 'quit']],
   ['life', 'Money & Life', ['money']]
@@ -1536,16 +1540,15 @@ const CARD = {
       <input class="field" style="margin-top:12px" data-in="statusNote" maxlength="160" value="${esc(D.note || '')}" placeholder="Status note — e.g. “exam week, sleeping late”" aria-label="Status note"></div></div>`);
   },
   todo() {
-    const tk = todayKey(), A = allTasks(), open = A.filter(x => !x.done);
-    const due = open.filter(x => x.due && x.due <= tk).sort(tdSort), od = due.filter(x => x.due < tk).length;
-    const rest = open.filter(x => !(x.due && x.due <= tk)).sort((a, b) => b.pri - a.pri || tdSort(a, b)).slice(0, Math.max(0, 6 - due.length));
-    const doneT = A.filter(x => x.done && x.doneAt && key(new Date(x.doneAt)) === tk);
-    return card('todo', 'Tasks', `<b class="num">${due.length}</b> due today${od ? ` · <span class="over">${od} overdue</span>` : ''} · ${open.length} open`, `
-      <input class="add-in" data-enter="tdAddToday" data-fk="todo" maxlength="200" placeholder="+ Add a task — “Call home 7pm”, “Submit form fri !high”" style="margin:0 0 6px">
-      ${due.length ? `<div class="tk-g"><span>Due today</span><i class="num">${due.length}</i></div>${due.map(x => tdRow(x, true)).join('')}` : '<div class="empty-s" style="padding:8px 4px">Nothing due today.</div>'}
-      ${rest.length ? `<div class="tk-g"><span>Up next</span></div>${rest.map(x => tdRow(x, true)).join('')}` : ''}
-      ${doneT.length ? `<div class="tk-g"><span>Done today</span><i class="num">${doneT.length}</i></div>${doneT.slice(0, 5).map(x => tdRow(x, true)).join('')}` : ''}
-      <button class="link" data-act="nav" data-tab="tasks">Open all tasks →</button>`);
+    const tk = todayKey(), A = state.todos.map(t => ({ kind: 'todo', id: t.id, title: t.t, done: !!t.done, due: t.due || '', time: t.time || '', pri: +t.pri || 0, list: t.list || '', note: t.note || '', repeat: t.repeat || '', doneAt: t.doneAt || 0, src: t }));
+    const open = A.filter(x => !x.done).sort((a, b) => { const ra = a.due && a.due <= tk ? 0 : 1, rb = b.due && b.due <= tk ? 0 : 1; return ra - rb || b.pri - a.pri || tdSort(a, b); });
+    const doneT = A.filter(x => x.done && (!x.doneAt || key(new Date(x.doneAt)) === tk));
+    const od = open.filter(x => x.due && x.due < tk).length;
+    return card('todo', 'To-Do', `<b class="num">${open.length}</b> to do${od ? ` · <span class="over">${od} overdue</span>` : ''}${doneT.length ? ` · ${doneT.length} done` : ''}`, `
+      <div class="td-add"><input class="field" data-enter="tdAddToday" data-fk="todo" maxlength="200" placeholder="Add a to-do and press Enter" aria-label="New to-do"><button class="btn primary" data-act="tdAddBtn" aria-label="Add to-do">Add</button></div>
+      <div class="td-list">${open.map(x => tdRow(x, true)).join('') || '<div class="empty-s" style="padding:10px 4px">All clear. Add something above.</div>'}
+      ${doneT.length ? `<div class="tk-g"><span>Done</span><i class="num">${doneT.length}</i>${state.todos.some(t => t.done) ? '<button class="link" style="margin:0 0 0 auto;text-transform:none;letter-spacing:0" data-act="todoClear">Clear</button>' : ''}</div>${doneT.map(x => tdRow(x, true)).join('')}` : ''}</div>
+      <p class="hint" style="margin-top:8px">Optional: add a day or time (“fri”, “6pm”) or <b>!</b> for important. <button class="link" style="margin:0" data-act="nav" data-tab="tasks">All tasks →</button></p>`);
   },
   quit() {
     const rows = state.quits.map(q => {
@@ -1845,7 +1848,7 @@ function tdParse(v) {
        .replace(/(^|\s)!(low|lo|l)(?=\s|$)/i, () => { pri = 1; return ' '; })
        .replace(/(^|\s)#([\p{L}\p{N}_-]{1,24})/u, (m, a, b) => { list = b; return ' '; });
   const n = parseNL(v);
-  return { title: (n.title || v).replace(/\s+/g, ' ').trim(), due: n.date ? key(n.date) : '', time: n.time || '', pri, list };
+  return { title: (n.title || v).replace(/\s+/g, ' ').trim(), due: n.date ? key(n.date) : n.time ? todayKey() : '', time: n.time || '', pri, list };
 }
 function tdNew(v, extra = {}) {
   const P = tdParse(v); if (!P.title) return null;
@@ -2357,6 +2360,7 @@ const ACT = {
     else delete t.doneAt;
     commit();
   },
+  tdAddBtn: el => { const i = el.parentElement.querySelector('input'); if (!i.value.trim()) { i.focus(); return; } const v = i.value; i.value = ''; EN.tdAddToday(v, i); },
   tdEdit: el => { ui.tdEdit = ui.tdEdit === el.dataset.id ? null : el.dataset.id; render(); },
   tdView: el => { ui.tdView = el.dataset.v; ui.tdEdit = null; render(); },
   tdList: el => { ui.tdList = el.dataset.v; ui.tdEdit = null; render(); },
@@ -4102,7 +4106,13 @@ setTab(TABS.includes(startTab) ? startTab : 'today');
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
 if (!localStorage.getItem(NS)) flush();
 syncInit();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker not registered', err));
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update(); }); }).catch(err => console.warn('Service worker not registered', err));
+  /* A new version took over: reload once so it shows right away (data is saved first). */
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadSW || reloaded) return; reloaded = true; try { flush(); } catch (e) {} location.reload(); });
+}
 })();
 </script>
 </body>
