@@ -159,8 +159,8 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 
 /* ---------- Today bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-flow:row dense}
-.c-header,.c-plan,.c-dump,.c-checkin,.c-meals,.c-habits,.c-atomic,.c-line,.c-money,.c-todo{grid-column:span 2}
-.c-workout{grid-column:1/-1}
+.c-header,.c-plan,.c-dump,.c-checkin,.c-atomic,.c-line,.c-money,.c-todo{grid-column:span 2}
+.c-workout,.c-habits,.c-meals{grid-column:1/-1}
 @media (max-width:1180px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:580px){.bento{grid-template-columns:1fr}.bento .card{grid-column:auto!important;grid-row:auto!important}}
@@ -292,6 +292,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 .qt-add{display:grid;grid-template-columns:1fr 128px auto;gap:6px;margin-top:8px}
 
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.meals-split{grid-template-columns:minmax(240px,.8fr) 2fr}
 @media (max-width:700px){.split{grid-template-columns:1fr}}
 .oneline{font-size:15px;padding:11px 12px}
 .prev-lines{margin-top:10px;display:flex;flex-direction:column;gap:6px}
@@ -486,6 +487,60 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padd
 .ml{display:flex;align-items:center;gap:9px;padding:6px 4px;border-radius:9px;font-size:13px}
 .ml:hover{background:var(--field)}
 .ml small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.ml{align-items:flex-start;padding:8px 4px}
+.ml+.ml{border-top:1px solid var(--line);border-radius:0}
+.ml.ms-ate .tt{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text) 35%,transparent);color:var(--muted)}
+.ml.ms-skip .tt{color:var(--muted)}
+.mseg{display:flex;gap:4px;flex:none;margin-top:2px}
+.mseg button{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--field);color:var(--muted);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s}
+.mseg button span{font-size:11px}
+.mseg button:hover{border-color:color-mix(in srgb,var(--text) 30%,transparent)}
+.mseg button.on.ate{background:color-mix(in srgb,#3ccf8e 22%,transparent);border-color:#3ccf8e;color:var(--text)}
+.mseg button.on.swap{background:color-mix(in srgb,#f4b82f 22%,transparent);border-color:#f4b82f;color:var(--text)}
+.mseg button.on.skip{background:color-mix(in srgb,#ff5c6c 20%,transparent);border-color:#ff5c6c;color:var(--text)}
+@media (max-width:640px){.mseg button span{display:none}.mseg button{padding:5px 9px;font-size:13px}}
+.ml .mnote{margin-top:6px;width:100%;max-width:440px;font-size:12.5px;padding:6px 10px}
+.foodsum{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:2px 0 10px}
+.foodsum b{color:var(--text);font-size:14px;margin-right:2px}
+.foodsum .fs-ate b{color:#3ccf8e}.foodsum .fs-swap b{color:#f4b82f}.foodsum .fs-skip b{color:#ff5c6c}
+.hb{padding:8px 6px}
+.hb-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.hb-sub.auto{color:var(--accent)}
+.hbcols{columns:2 300px;column-gap:28px}
+.hbgrp{break-inside:avoid;padding-bottom:10px}
+.hb-g{display:flex;justify-content:space-between;margin:2px 0 2px}
+.hb-g .num{font-weight:700}
+.hb.done .hb-name .tt{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text) 35%,transparent);color:var(--muted)}
+.amt-in{display:flex;align-items:center;gap:8px;flex:none}
+.amt-in b{min-width:42px;text-align:center;font-size:15px}.amt-in small{font-size:11px;color:var(--muted)}
+.step.sm{width:28px;height:28px;font-size:15px}
+.hed{padding:10px 0;border-top:1px solid var(--line)}.hed:first-of-type{border-top:0}
+.hed-a{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+.hed-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.hed-b label{display:flex;align-items:center;gap:4px}
+.hed-b .dow{margin-top:0}
+.field.sm{padding:5px 8px;font-size:12px;border-radius:9px;width:auto}
+.wrep{margin-top:14px}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rt{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent);display:flex;flex-direction:column;gap:2px;min-width:0}
+.rt span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rt b{font-size:22px;line-height:1.2}
+.rt small{font-size:11.5px;color:var(--muted)}
+.rt .dlp{color:#3ccf8e}.rt .dln{color:#ff5c6c}.rt .dl0{color:var(--muted)}
+.rnotes{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) 168px 52px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.rh-n{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-d{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;justify-items:center}
+.rh-d .bar{grid-column:1/-1;width:100%}
+.rh-d .dot{width:16px;height:16px;max-width:none}
+.dot:disabled{cursor:default}
+.rh-c{font-size:12.5px;font-weight:700;text-align:right;color:var(--muted)}
+.rh-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:168px;margin-right:62px;justify-items:center}
+.rh-days i{font-style:normal}
+.rplan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rplan>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent);display:flex;flex-direction:column}
+.rplan span{font-size:11px;color:var(--muted)}.rplan b{font-size:18px}.rplan small{font-size:11.5px;color:var(--muted)}
+@media (max-width:560px){.rh{grid-template-columns:minmax(0,1fr) 140px 40px;gap:6px}.rh-d{gap:3px}.rh-d .dot{width:14px;height:14px}.rh-days{width:140px;gap:3px;margin-right:46px}.hed-a{grid-template-columns:1fr}.rtiles{grid-template-columns:1fr 1fr}}
 .foods{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
 .food{font-size:11.5px;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:2px 3px 2px 9px;display:inline-flex;align-items:center;gap:2px}
 .food .x{width:18px;height:18px;font-size:12px}
@@ -786,7 +841,7 @@ const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charC
 const CARDS = [
   ['header', 'Daily Progress'], ['top3', 'Top 3 Priorities'], ['due', 'Due Soon (Study)'], ['plan', "Today's Plan"], ['dump', 'Clear Your Head'],
   ['checkin', 'Daily Status'], ['meds', 'Medications'], ['water', 'Water'], ['steps', 'Steps'], ['meals', 'Meals & Diet'], ['sleep', 'Sleep'], ['move', 'Move'], ['workout', 'Workout'],
-  ['habits', 'Habits'], ['atomic', 'Atomic Habits · 30 days'], ['reading', 'Reading'], ['line', 'One Line a Day + Goals'], ['quit', 'Quit Streaks'],
+  ['habits', 'Daily Checklist'], ['atomic', 'Atomic Habits · 30 days'], ['reading', 'Reading'], ['line', 'One Line a Day + Goals'], ['quit', 'Quit Streaks'],
   ['money', 'Money Today'], ['todo', 'To-Do']
 ];
 const CARD_TITLE = Object.fromEntries(CARDS);
@@ -928,8 +983,32 @@ function day(k) {
   return D;
 }
 function peek(k) { const D = state.days[k]; return D ? Object.assign(blankDay(), D) : null; }
-const isSched = (h, d) => !!h.days[wdIdx(d)];
-const habitDone = (h, k) => !!(state.days[k] && state.days[k].habits && state.days[k].habits[h.id]);
+/* Habits. Plain ones are ticked by hand. An "auto" habit also ticks itself from another tracker (water, steps, meds…);
+   it only counts on days that tracker has something scheduled. An "amount" habit logs a number against a weekly target. */
+const dayOf = k => state.days[k] || {};
+const HAUTO = {
+  water:   { l: 'Water card', test: k => (dayOf(k).water || 0) >= state.settings.targets.water },
+  steps:   { l: 'Steps card', test: k => (state.settings.targets.steps || 0) > 0 ? (dayOf(k).steps || 0) >= state.settings.targets.steps : null },
+  read:    { l: 'Reading card', test: k => (dayOf(k).read || 0) >= state.settings.targets.read },
+  journal: { l: 'One Line a Day', test: k => !!String(dayOf(k).line || '').trim() },
+  weight:  { l: 'weight log', test: k => { const w = dayOf(k).weight; return w != null && w !== ''; } },
+  sleep:   { l: 'Sleep card', test: k => { const v = dayOf(k).sleep; return v != null && v >= state.settings.targets.sleep; } },
+  workout: { l: 'Workout card', test: k => { const t = todayWorkout(parseKey(k)); if (!t) return null; const W = dayOf(k).workout; return !!(W && W.done && W.tid === t.id); } },
+  meds:    { l: 'Medications', test: k => { const ds = medDoses(parseKey(k)); if (!ds.length) return null; const M = dayOf(k).meds || {}; return ds.every(x => M[x.id]); } },
+  meals:   { l: 'Meals card', test: k => { const ML = mealsOn(parseKey(k)); if (!ML.length) return null; const D = dayOf(k); return ML.every(m => mealSt(D, m.id) === 'ate'); } }
+};
+const AUTO_OPTS = [['', 'Tick by hand'], ['water', 'Water goal'], ['steps', 'Step goal'], ['read', 'Reading goal'], ['journal', 'Journal line'], ['weight', 'Weigh-in'], ['sleep', 'Sleep target'], ['workout', 'Workout done'], ['meds', 'All meds taken'], ['meals', 'Meals as planned']];
+const isAmount = h => h.kind === 'amount';
+const hManual = (h, k) => { const D = state.days[k]; return D && D.habits ? D.habits[h.id] : undefined; };
+const hAuto = (h, k) => h.auto && HAUTO[h.auto] ? HAUTO[h.auto].test(k) : undefined;
+function isSched(h, d) {
+  const k = key(d);
+  if (isAmount(h) || !h.days[wdIdx(d)] || (h.from && k < h.from) || (h.to && k > h.to)) return false;
+  return !(h.auto && HAUTO[h.auto] && HAUTO[h.auto].test(k) === null);
+}
+const habitDone = (h, k) => isAmount(h) ? +hManual(h, k) > 0 : hManual(h, k) === true || hAuto(h, k) === true;
+const amountSum = (h, mon) => { let s = 0; for (let i = 0; i < 7; i++) s += +hManual(h, key(addDays(mon, i))) || 0; return Math.round(s * 100) / 100; };
+const mealSt = (D, id) => { const v = D && D.meals ? D.meals[id] : null; return v === true ? 'ate' : v && typeof v === 'object' ? (v.s || '') : typeof v === 'string' ? v : ''; };
 const counts = (h, k) => isSched(h, parseKey(k)) && (k >= h.created || habitDone(h, k));
 
 function breakdown(k) {
@@ -1255,28 +1334,41 @@ const CARD = {
       </div></div>`);
   },
   habits(k, D) {
-    const now = new Date(), ti = wdIdx(now);
-    const rows = state.habits.map(h => {
-      const sch = isSched(h, now), done = !!D.habits[h.id], st = streak(h);
-      return `<div class="hb ${done ? 'done' : ''} ${sch ? '' : 'rest'} ${ui.anim === h.id ? 'anim' : ''}">
-        ${chk(done, 'habitToggle', `data-id="${h.id}"`)}
-        <div class="hb-main"><div class="hb-name"><span class="tt">${esc(h.name)}</span>${h.keystone ? '<span class="key" title="Keystone habit">★</span>' : ''}${sch ? '' : '<span class="rest-tag">rest day</span>'}</div>
-          <div class="dow">${WL.split('').map((l, i) => `<button class="dw ${h.days[i] ? 'on' : ''} ${i === ti ? 'today' : ''}" data-act="habitDay" data-id="${h.id}" data-i="${i}" title="${WD[i]}: ${h.days[i] ? 'scheduled' : 'off'}">${l}</button>`).join('')}</div></div>
-        <div class="streak num">${st ? `🔥 ${st}d` : '<span class="muted">—</span>'}</div>
-        <div class="hb-tools"><button class="x ${h.keystone ? 'kon' : ''}" data-act="habitKey" data-id="${h.id}" title="Toggle keystone (shows in 30-day matrix)">★</button><button class="x" data-act="habitDel" data-id="${h.id}" title="Delete habit">×</button></div></div>`;
+    const now = parseKey(k), mon = mondayOf(now);
+    const daily = state.habits.filter(h => !isAmount(h)), amounts = state.habits.filter(isAmount);
+    const sched = daily.filter(h => isSched(h, now)), off = daily.filter(h => !isSched(h, now));
+    const done = sched.filter(h => habitDone(h, k)).length;
+    const groups = []; sched.forEach(h => { const g = h.group || ''; let G = groups.find(x => x[0] === g); if (!G) groups.push(G = [g, []]); G[1].push(h); });
+    const row = h => {
+      const dn = habitDone(h, k), au = hAuto(h, k) === true, st = streak(h);
+      const sub = h.auto && HAUTO[h.auto] ? (au ? `✓ from ${HAUTO[h.auto].l}` : `ticks itself from ${HAUTO[h.auto].l}`) : (h.note || '');
+      return `<div class="hb ${dn ? 'done' : ''} ${ui.anim === h.id ? 'anim' : ''}">${chk(dn, 'habitToggle', `data-id="${h.id}" ${au ? 'data-auto="1"' : ''}`)}
+        <div class="hb-main"><div class="hb-name"><span class="tt">${esc(h.name)}</span></div>${sub ? `<div class="hb-sub ${au ? 'auto' : ''}">${esc(sub)}</div>` : ''}</div>
+        <div class="streak num" title="Current streak">${st ? `🔥 ${st}` : ''}</div></div>`;
+    };
+    const body = groups.map(([g, L]) => `<div class="hbgrp">${g ? `<div class="grp hb-g">${esc(g)}<span class="num">${L.filter(h => habitDone(h, k)).length}/${L.length}</span></div>` : ''}${L.map(row).join('')}</div>`).join('');
+    const amt = amounts.map(h => {
+      const v = +hManual(h, k) || 0, wk = amountSum(h, mon), t = +h.weekTarget || 0, u = h.unit || '';
+      return `<div class="hb amt ${t && wk >= t ? 'done' : ''}"><div class="hb-main"><div class="hb-name"><span>${esc(h.name)}</span></div>
+        <div class="hb-sub">this week <b class="num">${wk}${u ? ' ' + esc(u) : ''}</b>${t ? ` of ${t}${u ? ' ' + esc(u) : ''}` : ''}${t && wk >= t ? ' ✓' : ''}</div></div>
+        <div class="amt-in"><button class="step sm" data-act="amtAdd" data-id="${h.id}" data-d="-${h.step || 0.5}" aria-label="Less">−</button><b class="num">${v}${u ? `<small> ${esc(u)}</small>` : ''}</b><button class="step sm" data-act="amtAdd" data-id="${h.id}" data-d="${h.step || 0.5}" aria-label="More">+</button></div></div>`;
     }).join('');
-    const sched = state.habits.filter(h => isSched(h, now));
-    return card('habits', 'Habits', `<b class="num">${sched.filter(h => D.habits[h.id]).length}</b>/${sched.length} today`, (rows || '<div class="empty-s">No habits yet — add one below.</div>') +
-      `<input class="add-in" data-enter="addHabit" data-fk="habit" maxlength="80" placeholder="+ New habit (scheduled daily — tap letters to change days)">`);
+    const pct = sched.length ? done / sched.length : 0;
+    return card('habits', 'Daily Checklist', `<b class="num">${done}</b>/${sched.length} done`,
+      `<div class="bar" style="margin:-2px 0 10px"><i style="width:${pct * 100}%"></i></div>` +
+      (body || amt ? `<div class="hbcols">${body}${amt ? `<div class="hbgrp"><div class="grp hb-g">Weekly</div>${amt}</div>` : ''}</div>` : '<div class="empty-s">No habits yet — add one below.</div>') +
+      (off.length ? `<p class="hint" style="margin-top:10px">Not on today: ${off.map(h => esc(h.name)).join(' · ')}</p>` : '') +
+      `<input class="add-in" data-enter="addHabit" data-fk="habit" maxlength="80" placeholder="+ New daily habit">
+      <div class="row" style="justify-content:space-between;margin-top:6px"><button class="link" style="margin:0" data-act="nav" data-tab="week">Weekly report →</button><button class="link" style="margin:0" data-act="habitManage">Edit habits →</button></div>`);
   },
   atomic() {
-    const ks = state.habits.filter(h => h.keystone), use = ks.length ? ks : state.habits.slice(0, 3);
+    const daily = state.habits.filter(h => !isAmount(h)), ks = daily.filter(h => h.keystone), use = ks.length ? ks : daily.slice(0, 3);
     const tk = todayKey();
     const rows = use.map(h => {
       let dn = 0, sc = 0;
       const dots = [];
       for (let i = 29; i >= 0; i--) {
-        const d = addDays(new Date(), -i), k = key(d), s = isSched(h, d), done = habitDone(h, k);
+        const d = addDays(new Date(), -i), k = key(d), s = isSched(h, d), done = s && habitDone(h, k);
         if (s && (k >= h.created || done)) { sc++; if (done) dn++; }
         const cls = done ? 'done' : (!s || (k < h.created)) ? 'off' : (k === tk ? '' : 'miss');
         dots.push(`<button class="dot ${cls} ${k === tk ? 'today' : ''}" data-act="dotToggle" data-id="${h.id}" data-k="${k}" title="${fmtShort(d)} · ${done ? 'done' : s ? 'not done' : 'not scheduled'}" aria-label="${esc(h.name)} ${fmtShort(d)}"></button>`);
@@ -1369,12 +1461,80 @@ function refreshCard(id) {
 /* =========================================================
    WEEK
    ========================================================= */
+/* ---------- weekly report ---------- */
+function weekStats(mon) {
+  const tk = todayKey(), T = state.settings.targets, ds = [];
+  for (let i = 0; i < 7; i++) { const d = addDays(mon, i), k = key(d); if (k <= tk) ds.push([d, k]); }
+  const daily = state.habits.filter(h => !isAmount(h));
+  const hab = daily.map(h => { let sc = 0, dn = 0; ds.forEach(([, k]) => { if (counts(h, k)) { sc++; if (habitDone(h, k)) dn++; } }); return { h, sc, dn }; });
+  const hsc = hab.reduce((a, x) => a + x.sc, 0), hdn = hab.reduce((a, x) => a + x.dn, 0);
+  let perfect = 0; ds.forEach(([, k]) => { const L = daily.filter(h => counts(h, k)); if (L.length && L.every(h => habitDone(h, k))) perfect++; });
+  const vals = f => ds.map(([, k]) => dayOf(k)[f]).filter(v => v != null && v !== '' && +v > 0).map(Number);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const water = ds.map(([, k]) => +dayOf(k).water || 0), steps = vals('steps'), sleep = vals('sleep'), weight = vals('weight');
+  let woP = 0, woD = 0, mdDue = 0, mdTk = 0, mP = 0; const mS = { ate: 0, swap: 0, skip: 0 }; let extra = 0;
+  const nowHM = pad(new Date().getHours()) + ':' + pad(new Date().getMinutes());
+  ds.forEach(([d, k]) => {
+    const D = dayOf(k), t = todayWorkout(d);
+    if (t) { woP++; if (D.workout && D.workout.done && D.workout.tid === t.id) woD++; }
+    medDoses(d).forEach(x => { const on = !!(D.meds && D.meds[x.id]); if (k === tk && !on && (!x.t || x.t > nowHM)) return; mdDue++; if (on) mdTk++; });
+    mealsOn(d).forEach(m => { mP++; const st2 = mealSt(D, m.id); if (st2) mS[st2]++; });
+    extra += (D.foods || []).length;
+  });
+  const act = ds.filter(([, k]) => hasActivity(k));
+  return { ds, hab, hsc, hdn, perfect, waterAvg: ds.length ? avg(water) : null, waterGoal: water.filter(v => v >= T.water).length,
+    stepsAvg: avg(steps), stepsGoal: steps.filter(v => T.steps && v >= T.steps).length, sleepAvg: avg(sleep), sleepGoal: sleep.filter(v => v >= T.sleep).length,
+    weightAvg: avg(weight), weightN: weight.length, woP, woD, mdDue, mdTk, mP, mS, extra, score: act.length ? avg(act.map(([, k]) => score(k))) : null };
+}
+function weekReportHTML(mon) {
+  const S = weekStats(mon), P = weekStats(addDays(mon, -7)), tk = todayKey(), T = state.settings.targets, unit = state.settings.units;
+  if (!S.ds.length) return `<section class="card wrep"><div class="card-h"><h3>Week Report</h3></div><div class="empty-s">This week hasn't started yet. The report fills in day by day.</div></section>`;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+  const delta = (a, b, u = '', dec = 0, good = 1) => a == null || b == null ? '' : (() => { const d = Math.round((a - b) * 10 ** dec) / 10 ** dec; if (!d) return '<span class="dl0">same as last week</span>'; return `<span class="${d * good > 0 ? 'dlp' : 'dln'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${u} vs last week</span>`; })();
+  const hp = pct(S.hdn, S.hsc), hpPrev = pct(P.hdn, P.hsc), cur = tk >= key(mon) && tk <= key(addDays(mon, 6));
+  const rt = (l, v, sub, d) => `<div class="rt"><span>${l}</span><b class="num">${v}</b>${sub ? `<small>${sub}</small>` : ''}${d ? `<small>${d}</small>` : ''}</div>`;
+  const tiles = [
+    rt('Checklist', hp == null ? '—' : hp + '%', `${S.hdn} of ${S.hsc} ticks`, delta(hp, hpPrev, '%')),
+    rt('Perfect days', `${S.perfect}/${S.ds.length}`, 'every habit done'),
+    S.woP ? rt('Workouts', `${S.woD}/${S.woP}`, 'planned sessions done') : '',
+    S.mP ? rt('Meals on plan', `${pct(S.mS.ate, S.mP)}%`, `${S.mS.ate} as planned · ${S.mS.swap} swapped · ${S.mS.skip} skipped`) : '',
+    S.mdDue ? rt('Meds & routine', `${pct(S.mdTk, S.mdDue)}%`, `${S.mdTk} of ${S.mdDue} doses`) : '',
+    T.steps ? rt('Steps', S.stepsAvg == null ? '—' : Math.round(S.stepsAvg).toLocaleString('en-US'), `avg · ${S.stepsGoal} day${S.stepsGoal === 1 ? '' : 's'} at goal`, delta(S.stepsAvg && Math.round(S.stepsAvg), P.stepsAvg && Math.round(P.stepsAvg))) : '',
+    rt('Water', S.waterAvg == null ? '—' : (Math.round(S.waterAvg * 10) / 10) + ' ' + esc(state.settings.waterUnit), `avg · ${S.waterGoal} day${S.waterGoal === 1 ? '' : 's'} at goal`),
+    rt('Sleep', S.sleepAvg == null ? '—' : fmtH(S.sleepAvg), `avg · ${S.sleepGoal} night${S.sleepGoal === 1 ? '' : 's'} at ${T.sleep}h+`),
+    rt('Weight', S.weightAvg == null ? '—' : S.weightAvg.toFixed(1) + ' ' + unit, S.weightN ? `avg of ${S.weightN} weigh-in${S.weightN === 1 ? '' : 's'}` : 'no weigh-ins yet', delta(S.weightAvg, P.weightAvg, ' ' + unit, 1, -1))
+  ].join('');
+  const dot = (h, d) => { const k = key(d), sc = isSched(h, d), dn = habitDone(h, k), fut = k > tk; return `<button class="dot ${!sc ? 'off' : dn ? 'done' : fut ? 'off' : k === tk ? '' : 'miss'} ${k === tk ? 'today' : ''}" data-act="dotToggle" data-id="${h.id}" data-k="${k}" title="${esc(h.name)} · ${fmtShort(d)} · ${!sc ? 'not scheduled' : dn ? 'done' : fut ? 'upcoming' : 'not done'}" ${!sc || fut ? 'disabled' : ''}></button>`; };
+  const days7 = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+  const habRows = S.hab.map(({ h, sc, dn }) => `<div class="rh"><span class="rh-n" title="${esc(h.name)}">${esc(h.name)}</span><span class="rh-d">${days7.map(d => dot(h, d)).join('')}</span><span class="rh-c num">${sc ? `${dn}/${sc}` : '—'}</span></div>`).join('');
+  const amts = state.habits.filter(isAmount).map(h => { const v = amountSum(h, mon), t = +h.weekTarget || 0; return `<div class="rh"><span class="rh-n">${esc(h.name)}</span><span class="rh-d"><span class="bar" style="flex:1"><i style="width:${t ? clamp(v / t, 0, 1) * 100 : 0}%"></i></span></span><span class="rh-c num">${v}${t ? '/' + t : ''} ${esc(h.unit || '')}</span></div>`; }).join('');
+  const ranked = S.hab.filter(x => x.sc).sort((a, b) => b.dn / b.sc - a.dn / a.sc);
+  const best = ranked[0], worst = ranked[ranked.length - 1];
+  const notes = [];
+  if (best && best.dn) notes.push(`💪 Strongest: <b>${esc(best.h.name)}</b> (${best.dn}/${best.sc})`);
+  if (worst && worst !== best && worst.dn / worst.sc < 1) notes.push(`🎯 Needs attention: <b>${esc(worst.h.name)}</b> (${worst.dn}/${worst.sc})`);
+  if (S.mS.swap || S.mS.skip) notes.push(`🍽️ ${S.mS.swap} meal${S.mS.swap === 1 ? '' : 's'} swapped, ${S.mS.skip} skipped`);
+  const W = planWeek(mon);
+  const plan = W ? `<div class="grp" style="margin-top:16px">Plan week ${W.n}${W.label ? ` · ${esc(W.label)}` : ''}</div>
+    <div class="rplan"><div><span>Weight</span><b class="num">${W.actW !== '' && W.actW != null ? W.actW : S.weightAvg != null ? S.weightAvg.toFixed(1) : '—'}</b><small>target ${(+W.expW).toFixed(1)} ${unit}</small></div>
+      <div><span>Push-ups</span><b class="num">${W.actPush !== '' && W.actPush != null ? W.actPush : '—'}</b><small>target ${W.push}</small></div>
+      <div><span>Long run</span><b class="num">${esc(W.actLong || '—')}</b><small>target ${esc(W.long)}</small></div></div>
+    <button class="link" data-act="nav" data-tab="health">Log actuals in Health → Weekly Targets</button>` : '';
+  return `<section class="card wrep" id="weekReport"><div class="card-h"><h3>Week Report</h3><div class="meta">${cur ? `day ${S.ds.length} of 7 · so far` : 'full week'}${S.score != null ? ` · avg day ${Math.round(S.score * 100)}%` : ''}</div></div>
+    <div class="rtiles">${tiles}</div>
+    ${notes.length ? `<div class="rnotes">${notes.map(n => `<div>${n}</div>`).join('')}</div>` : ''}
+    <div class="grp" style="margin-top:16px;display:flex;justify-content:space-between"><span>Daily checklist</span><span class="rh-days">${days7.map(d => WL[wdIdx(d)]).map(l => `<i>${l}</i>`).join('')}</span></div>
+    ${habRows || '<div class="empty-s">No daily habits yet.</div>'}
+    ${amts ? `<div class="grp" style="margin-top:12px">Weekly amounts</div>${amts}` : ''}
+    ${plan}
+    <p class="hint">Tap a dot to tick a habit for a past day you forgot to log. Days that ticked themselves (water, steps, meds…) follow those trackers.</p></section>`;
+}
 function renderWeek() {
   const mon = ui.weekStart, sun = addDays(mon, 6), tk = todayKey();
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(mon, i), k = key(d), D = state.days[k], isT = k === tk, fut = k > tk;
     const dots = state.habits.filter(h => isSched(h, d)).map(h => { const dn = habitDone(h, k); return `<button class="dot ${dn ? 'done' : fut ? 'off' : 'miss'}" data-act="dotToggle" data-id="${h.id}" data-k="${k}" title="${esc(h.name)} · ${dn ? 'done' : fut ? 'upcoming' : 'not done'}"></button>`; }).join('');
-    const tasks = D ? D.top3.filter(x => String(x.t || '').trim()).map(x => `<div class="wtask ${x.done ? 'done' : ''}"><i></i><span>${esc(x.t)}</span></div>`).join('') : '';
+    const tasks = D && Array.isArray(D.top3) ? D.top3.filter(x => String(x.t || '').trim()).map(x => `<div class="wtask ${x.done ? 'done' : ''}"><i></i><span>${esc(x.t)}</span></div>`).join('') : '';
     const evs = eventsOn(k).map(e => `<div class="wev ${e.done ? 'done' : ''} ${ui.anim === e.id ? 'anim' : ''}">${chk(e.done, 'evToggle', `data-id="${e.id}"`)}<div class="wev-b">${e.time ? `<span class="wev-t num">${fmtTime(e.time)}</span>` : ''}<span class="tt">${esc(e.title)}</span></div><button class="x" data-act="evDel" data-id="${e.id}" title="Delete">×</button></div>`).join('');
     const sc = !fut && D ? score(k) : null;
     const cls = classesOn(d).map(c => `<div class="wcls" style="--c:${esc(c.color)}"><b class="num">${fmtTime(c.start)}</b> ${esc(c.code || c.name)}</div>`).join('');
@@ -1397,7 +1557,8 @@ function renderWeek() {
       <span class="kbd">Enter ↵</span></section>
     <div class="wnav"><h2>${fmtMD(mon)} – ${fmtMD(sun)}${sun.getFullYear() !== new Date().getFullYear() || mon.getFullYear() !== sun.getFullYear() ? ', ' + sun.getFullYear() : ''} <span class="meta" style="font-size:13px;font-weight:500">· Week ${isoWeek(mon)}</span></h2>
       <div class="row"><button class="btn" data-act="weekPrev" aria-label="Previous week">‹ Prev</button><button class="btn ${inWeek ? '' : 'primary'}" data-act="weekToday">Jump to Today</button><button class="btn" data-act="weekNext" aria-label="Next week">Next ›</button></div></div>
-    <div class="week">${cols}</div>`;
+    <div class="week">${cols}</div>
+    ${weekReportHTML(mon)}`;
 }
 
 /* =========================================================
@@ -1503,12 +1664,32 @@ function renderNotes() {
    ME
    ========================================================= */
 
+function habitEditorHTML() {
+  const H = (h, f, t) => `data-col="habits" data-id="${h.id}" data-f="${f}" ${t ? `data-t="${t}"` : ''}`;
+  const rows = state.habits.map((h, i) => `<div class="hed">
+    <div class="hed-a"><input class="cin" style="font-weight:650" data-in="fld" ${H(h, 'name')} value="${esc(h.name)}" maxlength="80" aria-label="Habit name">
+      <input class="cin" data-in="fld" ${H(h, 'group')} value="${esc(h.group || '')}" maxlength="24" placeholder="Group (e.g. Morning)" aria-label="Group"></div>
+    <div class="hed-b">
+      <select class="field sm" data-ch="habitKind" data-id="${h.id}" aria-label="Type"><option value="" ${isAmount(h) ? '' : 'selected'}>Daily tick</option><option value="amount" ${isAmount(h) ? 'selected' : ''}>Weekly amount</option></select>
+      ${isAmount(h) ? `<label>Target / week <input class="cin num" type="number" min="0" max="1000" step="0.5" data-in="fld" ${H(h, 'weekTarget', 'num')} value="${+h.weekTarget || 0}" style="width:60px"></label><label>Unit <input class="cin" data-in="fld" ${H(h, 'unit')} value="${esc(h.unit || '')}" maxlength="10" placeholder="h" style="width:54px"></label>`
+        : `<select class="field sm" data-ch="habitAuto" data-id="${h.id}" aria-label="Ticks itself from">${AUTO_OPTS.map(([v, l]) => `<option value="${v}" ${(h.auto || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <div class="dow">${WL.split('').map((l, j) => `<button class="dw ${h.days[j] ? 'on' : ''}" data-act="habitDay" data-id="${h.id}" data-i="${j}" title="${WD[j]}">${l}</button>`).join('')}</div>`}
+      <span class="grow"></span>
+      <button class="x ${h.keystone ? 'kon' : ''}" data-act="habitKey" data-id="${h.id}" title="Keystone: pin to the 30-day matrix">★</button>
+      ${i ? `<button class="x" data-act="habitUp" data-id="${h.id}" title="Move up">↑</button>` : ''}
+      <button class="x" data-act="habitDel" data-id="${h.id}" title="Delete habit">×</button></div></div>`).join('');
+  return `<section class="card wide" id="habitEditor"><div class="card-h"><h3>Habits & Checklist</h3><div class="meta">${state.habits.length} habits</div></div>
+    ${rows || '<div class="empty-s">No habits yet.</div>'}
+    <input class="add-in" data-enter="addHabit" data-fk="habit2" maxlength="80" placeholder="+ New habit" style="margin-top:8px">
+    <p class="hint">“Ticks itself from” links a habit to another tracker, e.g. Water goal ticks when you reach your water target. Habits with the same group are shown together on Today. Weekly amount is for things like “3 hours of practice a week”.</p></section>`;
+}
 function renderMe() {
   const s = state.settings, th = THEMES[s.theme] || THEMES.ember, c = s.custom || {};
   const sw = Object.entries(THEMES).map(([k, t]) => `<button class="swatch ${s.theme === k && !s.custom ? 'active' : ''}" data-act="theme" data-k="${k}" style="--sb:${t.bg};--sb2:${t.bg2};--ss:${rgba(t.surface, .9)};--sa:${t.accent}" aria-label="${t.name} theme"><span class="sw-prev"><i></i><i></i><b></b></span><span class="sw-name">${t.name}</span></button>`).join('');
   const T = s.targets;
   view.innerHTML = `<div class="me">
     ${syncCardHTML()}
+    ${habitEditorHTML()}
     <section class="card wide"><div class="card-h"><h3>Looks</h3><div class="meta">${s.custom ? 'Custom colors active' : th.name}</div></div><div class="swatches">${sw}</div></section>
     <section class="card"><div class="card-h"><h3>Custom Appearance</h3><button class="btn sm" data-act="customReset">Reset to theme</button></div>
       <div class="ctl"><label for="cBg">Background</label><input type="color" id="cBg" data-in="custom" data-f="bg" value="${isHex(c.bg) ? c.bg : th.bg}"><output></output></div>
@@ -1682,6 +1863,8 @@ function setTab(t) {
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   render(); window.scrollTo({ top: 0 });
+  if (ui.meFocus && t === 'me') { const e = $('#habitEditor'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 80 }); }
+  ui.meFocus = null;
   clearTimeout(setTab.t); setTab.t = setTimeout(() => view.classList.remove('enter'), 900);
 }
 
@@ -1721,13 +1904,22 @@ const ACT = {
   moveReset: () => { today().move = 0; commit(); },
   stepsAdd: el => { const D = today(), T = state.settings.targets.steps, b = D.steps || 0; D.steps = clamp(b + +el.dataset.n, 0, 100000); if (T && b < T && D.steps >= T) toast('👟 Step goal hit!'); commit(); },
   stepsSetBtn: el => { const i = el.parentElement.querySelector('input'); EN.stepsSet(i.value, i); },
-  habitToggle: el => { const D = today(), id = el.dataset.id; D.habits[id] = !D.habits[id]; if (!D.habits[id]) delete D.habits[id]; ui.anim = id; commit(); },
+  habitToggle: el => {
+    const h = byId('habits', el.dataset.id); if (!h) return;
+    if (el.dataset.auto) { toast(`Ticked automatically from ${HAUTO[h.auto].l}`); return; }
+    const D = today(), id = h.id; D.habits[id] = !D.habits[id]; if (!D.habits[id]) delete D.habits[id]; ui.anim = id; commit();
+  },
+  amtAdd: el => { const h = byId('habits', el.dataset.id); if (!h) return; const D = today(); const v = Math.max(0, Math.round(((+D.habits[h.id] || 0) + +el.dataset.d) * 100) / 100); if (v) D.habits[h.id] = v; else delete D.habits[h.id]; commit(); },
+  habitManage: () => { ui.meFocus = 'habits'; setTab('me'); },
+  habitUp: el => { const i = state.habits.findIndex(x => x.id === el.dataset.id); if (i > 0) { const [h] = state.habits.splice(i, 1); state.habits.splice(i - 1, 0, h); commit(); } },
   habitDay: el => { const h = byId('habits', el.dataset.id); if (h) { h.days[+el.dataset.i] = !h.days[+el.dataset.i]; commit(); } },
   habitKey: el => { const h = byId('habits', el.dataset.id); if (h) { h.keystone = !h.keystone; toast(h.keystone ? `★ “${h.name}” is now a keystone habit` : 'Removed from keystone habits'); commit(); } },
   habitDel: el => { const h = byId('habits', el.dataset.id); if (h && confirm(`Delete habit “${h.name}”? Its history will be removed from streaks.`)) { state.habits = state.habits.filter(x => x !== h); commit(); } },
   dotToggle: el => {
     const k = el.dataset.k, id = el.dataset.id;
     if (k > todayKey()) { toast("Can't log the future — yet", true); return; }
+    const h = byId('habits', id);
+    if (h && h.auto && hManual(h, k) !== true && hAuto(h, k) === true) { toast(`That day ticked itself from ${HAUTO[h.auto].l}`); return; }
     const D = day(k); D.habits[id] = !D.habits[id]; if (!D.habits[id]) delete D.habits[id]; commit();
   },
   readAdd: el => { const D = today(), before = D.read; D.read = clamp(D.read + +el.dataset.n, 0, 5000); if (before < state.settings.targets.read && D.read >= state.settings.targets.read) toast('📚 Reading goal hit!'); commit(); },
@@ -1802,6 +1994,7 @@ const EN = {
 };
 
 const IN = {
+  mealNote: el => { const D = today(), v = D.meals[el.dataset.id]; if (v && typeof v === 'object') { v.n = el.value.slice(0, 120); save(); } },
   greeting: el => { state.settings.greeting = el.value.slice(0, 120); save(); $$('[data-in="greeting"]').forEach(x => { if (x !== el) x.value = el.value; }); },
   top3: el => { const D = today(), i = +el.dataset.i; D.top3[i].t = el.textContent.replace(/\n/g, ' ').slice(0, 140); if (!D.top3[i].t.trim()) D.top3[i].done = false; save(); refreshCard('header'); },
   dump: el => { state.dump = el.value; save(); },
@@ -1832,7 +2025,9 @@ const IN = {
   }
 };
 const CH = {
-  card: el => { state.settings.cards[el.dataset.id] = el.checked; save(); }
+  card: el => { state.settings.cards[el.dataset.id] = el.checked; save(); },
+  habitAuto: el => { const h = byId('habits', el.dataset.id); if (h) { if (el.value) h.auto = el.value; else delete h.auto; commit(); } },
+  habitKind: el => { const h = byId('habits', el.dataset.id); if (h) { if (el.value === 'amount') { h.kind = 'amount'; delete h.auto; h.weekTarget = h.weekTarget || 1; h.unit = h.unit || 'h'; } else delete h.kind; commit(); } }
 };
 
 /* =========================================================
@@ -2056,7 +2251,7 @@ function prList() {
 }
 function nutri(k) {
   const D = peek(k) || blankDay(); let kcal = 0, p = 0;
-  mealsOn(parseKey(k)).forEach(m => { if (D.meals && D.meals[m.id]) { kcal += +m.kcal || 0; p += +m.protein || 0; } });
+  mealsOn(parseKey(k)).forEach(m => { if (mealSt(D, m.id) === 'ate') { kcal += +m.kcal || 0; p += +m.protein || 0; } });
   (D.foods || []).forEach(f => { kcal += +f.kcal || 0; p += +f.protein || 0; });
   return { kcal: Math.round(kcal), p: Math.round(p) };
 }
@@ -2134,6 +2329,15 @@ function txRow(t) {
   const c = t.type === 'income' ? { emoji: '💰', color: '#3ccf8e', name: 'Income' } : catById(t.catId);
   return `<div class="txr"><span class="emo" style="--c:${esc(c.color)}">${c.emoji}</span><div class="grow"><span>${esc(t.note || c.name)}</span><small>${esc(c.name)} · ${fmtMD(parseKey(t.date))}</small></div><span class="amt num ${t.type === 'income' ? 'in' : ''}">${t.type === 'income' ? '+' : '−'}${fmtMoney(t.amount)}</span><button class="x" data-act="txDel" data-id="${t.id}" title="Delete">×</button></div>`;
 }
+/* Each planned meal: eaten as planned, swapped for something else (with a note), or skipped. */
+const mealRowHTML = D => m => {
+  const st = mealSt(D, m.id), v = D.meals ? D.meals[m.id] : null;
+  const b = (s2, ic, l) => `<button class="${st === s2 ? 'on ' + s2 : ''}" data-act="mealSet" data-id="${m.id}" data-s="${s2}" aria-pressed="${st === s2}" title="${l}">${ic}<span>${l}</span></button>`;
+  return `<div class="ml ms-${st || 'none'} ${ui.anim === m.id ? 'anim' : ''}"><div class="grow" style="min-width:0"><b style="font-weight:650">${esc(m.slot)}</b> <small>${m.time ? fmtTime(m.time) : ''}</small>${+m.kcal ? ` <small class="num">· ${+m.kcal} kcal</small>` : ''}
+    <div><span class="tt" style="font-size:12.5px">${esc(m.plan || '—')}</span></div>
+    ${st === 'swap' ? `<input class="field sm mnote" data-in="mealNote" data-id="${m.id}" data-fk="mn-${m.id}" maxlength="120" value="${esc((v && v.n) || '')}" placeholder="What did you eat instead?" aria-label="What you ate instead">` : ''}</div>
+    <div class="mseg">${b('ate', '✓', 'As planned')}${b('swap', '⇄', 'Swapped')}${b('skip', '✕', 'Skipped')}</div></div>`;
+};
 function medDoseRows(D, doses) {
   const grouped = doses.some(x => x.label);
   let last = null;
@@ -2149,7 +2353,7 @@ function secSummary(sid, k) {
     const due = state.study.tasks.filter(t => !t.done && t.due && t.due <= key(addDays(new Date(), 3))).length;
     return `${Math.round(score(k) * 100)}% done · ${b.t3[0]}/${b.t3[1] || 3} priorities · ${eventsOn(k).length + classesOn(new Date()).length} on schedule${due ? ` · ${due} due soon` : ''}`;
   }
-  if (sid === 'health') { const ML = mealsOn(parseKey(k)), dk = peek(k) || blankDay(), perMeal = ML.some(m => +m.kcal > 0); return `${b.md[1] ? `Meds ${b.md[0]}/${b.md[1]} · ` : ''}${perMeal || !ML.length ? nutri(k).kcal + ' kcal' : `meals ${ML.filter(m => dk.meals && dk.meals[m.id]).length}/${ML.length}`} · water ${b.water[0]}/${b.water[1]}${b.useSteps ? ` · ${fmtK(b.steps[0])} steps` : ''}${b.useMove ? ` · move ${b.move[0]}m` : ''}`; }
+  if (sid === 'health') { const ML = mealsOn(parseKey(k)), dk = peek(k) || blankDay(), perMeal = ML.some(m => +m.kcal > 0); return `${b.md[1] ? `Meds ${b.md[0]}/${b.md[1]} · ` : ''}${perMeal || !ML.length ? nutri(k).kcal + ' kcal' : `meals ${ML.filter(m => mealSt(dk, m.id)).length}/${ML.length}`} · water ${b.water[0]}/${b.water[1]}${b.useSteps ? ` · ${fmtK(b.steps[0])} steps` : ''}${b.useMove ? ` · move ${b.move[0]}m` : ''}`; }
   if (sid === 'mind') return `Habits ${b.hb[0]}/${b.hb[1]} today`;
   if (sid === 'life') { const s = sumAmt(state.money.tx.filter(t => t.type !== 'income' && t.date === k)); return `${fmtMoney(s)} spent today · ${state.todos.filter(t => !t.done).length} open to-dos`; }
   return '';
@@ -2173,12 +2377,13 @@ Object.assign(CARD, {
   },
   meals(k, D) {
     const N = nutTarget(parseKey(k)), n = nutri(k), ML = mealsOn(parseKey(k)), perMeal = ML.some(m => +m.kcal > 0);
-    const ate = ML.filter(m => D.meals[m.id]).length;
-    const rows = ML.map(m => `<div class="ml ${D.meals[m.id] ? 'done' : ''} ${ui.anim === m.id ? 'anim' : ''}">${chk(!!D.meals[m.id], 'mealToggle', `data-id="${m.id}"`)}<div class="grow" style="min-width:0"><b style="font-weight:650">${esc(m.slot)}</b> <small>${m.time ? fmtTime(m.time) : ''}</small><div><span class="tt" style="font-size:12.5px">${esc(m.plan || '—')}</span></div></div>${+m.kcal ? `<small class="num">${+m.kcal} kcal</small>` : ''}</div>`).join('');
+    const ate = ML.filter(m => mealSt(D, m.id)).length, cnt = s2 => ML.filter(m => mealSt(D, m.id) === s2).length;
+    const rows = ML.map(mealRowHTML(D)).join('');
     const foods = (D.foods || []).map(f => `<span class="food">${esc(f.name)} · ${f.kcal} kcal${f.protein ? ` · ${f.protein}g` : ''}<button class="x" data-act="foodDel" data-id="${f.id}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('');
-    return card('meals', 'Meals & Diet', perMeal || !ML.length ? `<b class="num">${n.kcal}</b> kcal · <b class="num">${n.p}</b>g protein` : `<b class="num">${ate}</b>/${ML.length} meals`, `<div class="split"><div>
+    return card('meals', 'Meals & Diet', perMeal || !ML.length ? `<b class="num">${n.kcal}</b> kcal · <b class="num">${n.p}</b>g protein` : `<b class="num">${ate}</b>/${ML.length} logged`, `<div class="split meals-split"><div>
       ${N.label ? `<div class="daytype">${esc(N.label)}</div>` : ''}
-      ${perMeal ? pbar('Calories', n.kcal, N.kcal, '') + pbar('Protein', n.p, N.protein, 'g') : `${pbar('Meals eaten', ate, ML.length || 1, '')}${N.none ? '' : `<p class="hint" style="margin-top:2px">Plan for today: ~${(+N.kcal).toLocaleString('en-US')} kcal · ~${N.protein} g protein</p>`}`}
+      ${ML.length ? `<div class="foodsum"><span class="fs-ate"><b class="num">${cnt('ate')}</b> as planned</span><span class="fs-swap"><b class="num">${cnt('swap')}</b> swapped</span><span class="fs-skip"><b class="num">${cnt('skip')}</b> skipped</span><span><b class="num">${ML.length - ate}</b> to log</span></div>` : ''}
+      ${perMeal ? pbar('Calories', n.kcal, N.kcal, '') + pbar('Protein', n.p, N.protein, 'g') : `${pbar('Meals on plan', cnt('ate'), ML.length || 1, '')}${N.none ? '' : `<p class="hint" style="margin-top:2px">Plan for today: ~${(+N.kcal).toLocaleString('en-US')} kcal · ~${N.protein} g protein</p>`}`}
       ${N.note ? `<p class="hint">${esc(N.note)}</p>` : ''}
       <input class="add-in" data-enter="addFood" data-fk="food" maxlength="80" placeholder="+ Log food — e.g. “Protein bar 220 20p”" aria-label="Log food">
       ${foods ? `<div class="foods">${foods}</div>` : ''}</div>
@@ -2485,7 +2690,7 @@ function renderHealth() {
 
   const M = (m, f2, extra = '') => `data-col="meals" data-id="${m.id}" data-f="${f2}" ${extra}`;
   const todayMeals = mealsOn(now), hasRules = H.meals.some(m => Array.isArray(m.ranges) && m.ranges.length);
-  const mealRows = H.meals.map(m => `<tr class="${inRanges(m.ranges, now) ? '' : 'off'}"><td>${inRanges(m.ranges, now) ? chk(!!D.meals[m.id], 'mealToggle', `data-id="${m.id}"`) : ''}</td>
+  const mealRows = H.meals.map(m => `<tr class="${inRanges(m.ranges, now) ? '' : 'off'}"><td>${inRanges(m.ranges, now) ? chk(mealSt(D, m.id) === 'ate', 'mealToggle', `data-id="${m.id}"`) : ''}</td>
     <td><input class="cin" data-in="fld" ${M(m, 'slot')} value="${esc(m.slot)}" maxlength="30" style="width:110px;font-weight:650" aria-label="Meal name"></td>
     <td><input class="cin" type="time" data-ch="fld" ${M(m, 'time')} value="${esc(m.time || '')}" aria-label="Time"></td>
     <td><input class="cin" data-in="fld" ${M(m, 'plan')} value="${esc(m.plan || '')}" maxlength="140" placeholder="What you plan to eat" aria-label="Plan"></td>
@@ -2496,7 +2701,7 @@ function renderHealth() {
   const planned = todayMeals.reduce((s, m) => s + (+m.kcal || 0), 0), plannedP = todayMeals.reduce((s, m) => s + (+m.protein || 0), 0);
   const rules = Array.isArray(H.nutritionRules) && H.nutritionRules.length;
   const foods = (D.foods || []).map(f => `<div class="txr"><span class="emo">🍽️</span><div class="grow"><span>${esc(f.name)}</span><small>${f.kcal} kcal${f.protein ? ` · ${f.protein}g protein` : ''}</small></div><button class="x" data-act="foodDel" data-id="${f.id}" aria-label="Remove">×</button></div>`).join('');
-  const diet = `<section class="card"><div class="card-h"><h3>Diet Plan</h3><div class="meta">${planned ? `Today's plan adds up to <b class="num">${planned}</b> kcal · <b class="num">${plannedP}</b>g protein` : `<b class="num">${todayMeals.filter(m => D.meals[m.id]).length}</b>/${todayMeals.length} meals eaten today`}</div></div>
+  const diet = `<section class="card"><div class="card-h"><h3>Diet Plan</h3><div class="meta">${planned ? `Today's plan adds up to <b class="num">${planned}</b> kcal · <b class="num">${plannedP}</b>g protein` : `<b class="num">${todayMeals.filter(m => mealSt(D, m.id) === 'ate').length}</b>/${todayMeals.length} meals as planned today`}</div></div>
     <div class="g2"><div>
       ${rules ? `<div class="daytype">${esc(N.label)}</div>${N.none ? '' : `<div class="tiles2"><div><b class="num">~${(+N.kcal).toLocaleString('en-US')}</b><span>kcal target today</span></div><div><b class="num">~${N.protein} g</b><span>protein target today</span></div></div>`}${N.note ? `<p class="hint">${esc(N.note)}</p>` : ''}
       <div class="grp" style="margin-top:12px">Targets by day type</div>${H.nutritionRules.map(r => `<div class="pr"><span>${esc(r.label)}<small class="muted" style="display:block;font-size:11.5px">${esc((r.ranges || []).map(ruleTxt).join(' or '))}</small></span><b class="num">${+r.kcal ? `~${(+r.kcal).toLocaleString('en-US')} kcal · ~${r.protein} g` : 'not estimated'}</b></div>`).join('')}`
@@ -2505,7 +2710,7 @@ function renderHealth() {
       <div><div class="grp">Extra food logged today</div>${foods || '<div class="empty-s">Tick meals you ate below, and log anything extra here.</div>'}
       <input class="add-in" data-enter="addFood" data-fk="food2" maxlength="80" placeholder="+ Log food — “Chicken wrap 450 30p”" aria-label="Log food"></div></div>
     <div class="grp" style="margin-top:16px">Meal plan · tick what you ate today${hasRules ? ' (greyed rows are for other days)' : ''}</div>
-    <div class="tbl-wrap"><table class="mtable"><thead><tr><th>Ate</th><th>Meal</th><th>Time</th><th>Plan</th>${hasRules ? '<th>When</th>' : ''}<th>kcal</th><th>Protein</th><th></th></tr></thead><tbody>${mealRows}</tbody></table></div>
+    <div class="tbl-wrap"><table class="mtable"><thead><tr><th>As plan</th><th>Meal</th><th>Time</th><th>Plan</th>${hasRules ? '<th>When</th>' : ''}<th>kcal</th><th>Protein</th><th></th></tr></thead><tbody>${mealRows}</tbody></table></div>
     <button class="btn sm" style="margin-top:8px" data-act="mealNew">+ Add meal</button></section>`;
 
   const MD = (m, f2, extra = '') => `data-col="meds" data-id="${m.id}" data-f="${f2}" ${extra}`;
@@ -2567,7 +2772,7 @@ function renderHealth() {
 
   view.innerHTML = `<div class="page">
     <div class="page-h"><div><h1>Health</h1><p>Diet, medication, training and how you feel — tracked day by day.</p></div></div>
-    <div class="tiles">${todayMeals.some(m => +m.kcal > 0) || !rules ? tile('Calories', `${n.kcal}`, '', `of ${N.kcal} kcal`) + tile('Protein', `${n.p}g`, '', `of ${N.protein}g`) : tile('Meals', `${todayMeals.filter(m => D.meals[m.id]).length}/${todayMeals.length}`, '', N.none ? 'eaten today' : `target ~${(+N.kcal).toLocaleString('en-US')} kcal`) + tile('Steps', fmtK(D.steps || 0), '', `of ${fmtK(state.settings.targets.steps || 0)}`)}${tile('Meds today', `${taken}/${doses.length}`, doses.length && taken < doses.length ? '' : '', `7-day ${due7 ? Math.round(tk7 / due7 * 100) : 100}%`)}${tile('Workouts', `${wDone}/${wPlan}`, '', 'this week')}${tile('Weight', lastW != null ? `${lastW}${unit}` : '—', '', weights.length > 1 ? `${(weights[weights.length - 1] - weights[0] > 0 ? '+' : '')}${(weights[weights.length - 1] - weights[0]).toFixed(1)} over ${weights.length} logs` : 'log it below')}</div>
+    <div class="tiles">${todayMeals.some(m => +m.kcal > 0) || !rules ? tile('Calories', `${n.kcal}`, '', `of ${N.kcal} kcal`) + tile('Protein', `${n.p}g`, '', `of ${N.protein}g`) : tile('Meals', `${todayMeals.filter(m => mealSt(D, m.id) === 'ate').length}/${todayMeals.length}`, '', N.none ? 'eaten today' : `target ~${(+N.kcal).toLocaleString('en-US')} kcal`) + tile('Steps', fmtK(D.steps || 0), '', `of ${fmtK(state.settings.targets.steps || 0)}`)}${tile('Meds today', `${taken}/${doses.length}`, doses.length && taken < doses.length ? '' : '', `7-day ${due7 ? Math.round(tk7 / due7 * 100) : 100}%`)}${tile('Workouts', `${wDone}/${wPlan}`, '', 'this week')}${tile('Weight', lastW != null ? `${lastW}${unit}` : '—', '', weights.length > 1 ? `${(weights[weights.length - 1] - weights[0] > 0 ? '+' : '')}${(weights[weights.length - 1] - weights[0]).toFixed(1)} over ${weights.length} logs` : 'log it below')}</div>
     ${diet}
     <div class="g2">${meds}${body}</div>
     ${gym}
@@ -2707,7 +2912,7 @@ function applySetupModules(obj, sum, replace) {
 const COLL = {
   courses: () => state.study.courses, tasks: () => state.study.tasks, projects: () => state.study.projects,
   cats: () => state.money.categories, bills: () => state.money.bills, savings: () => state.money.savings,
-  meds: () => state.health.meds, meals: () => state.health.meals, templates: () => state.health.templates, weeks: () => state.health.weeks || [],
+  habits: () => state.habits, meds: () => state.health.meds, meals: () => state.health.meals, templates: () => state.health.templates, weeks: () => state.health.weeks || [],
   ex: el => (state.health.templates.find(t => t.id === el.dataset.tid) || { exercises: [] }).exercises
 };
 function setField(el) {
@@ -2783,7 +2988,13 @@ Object.assign(ACT, {
   medNew: () => { state.health.meds.push({ id: uid(), name: 'New medication', dose: '', times: ['09:00'], days: Array(7).fill(true), stock: '', refillAt: 5, notes: '', created: todayKey() }); commit(); },
   medDel: el => { const m = findIn(state.health.meds, el.dataset.id); if (m && confirm(`Remove “${m.name}”?`)) { state.health.meds = state.health.meds.filter(x => x !== m); commit(); } },
   medDay: el => { const m = findIn(state.health.meds, el.dataset.id); if (m) { m.days[+el.dataset.i] = !m.days[+el.dataset.i]; commit(); } },
-  mealToggle: el => { const D = today(), id = el.dataset.id; if (D.meals[id]) delete D.meals[id]; else D.meals[id] = true; ui.anim = id; commit(); },
+  mealToggle: el => { const D = today(), id = el.dataset.id; if (mealSt(D, id) === 'ate') delete D.meals[id]; else D.meals[id] = true; ui.anim = id; commit(); },
+  mealSet: el => {
+    const D = today(), id = el.dataset.id, s2 = el.dataset.s, cur = mealSt(D, id), old = D.meals[id];
+    if (cur === s2) delete D.meals[id];
+    else D.meals[id] = s2 === 'ate' ? true : s2 === 'swap' ? { s: 'swap', n: (old && old.n) || '' } : { s: 'skip' };
+    ui.anim = id; if (s2 === 'swap' && cur !== 'swap') ui.focus = 'mn-' + id; commit();
+  },
   mealNew: () => { state.health.meals.push({ id: uid(), slot: 'Snack', time: '', plan: '', kcal: 0, protein: 0 }); commit(); },
   mealDel: el => { const m = findIn(state.health.meals, el.dataset.id); if (m && confirm(`Remove “${m.slot}” from your meal plan?`)) { state.health.meals = state.health.meals.filter(x => x !== m); commit(); } },
   foodDel: el => { const D = today(); D.foods = (D.foods || []).filter(f => f.id !== el.dataset.id); commit(); },
@@ -3339,7 +3550,12 @@ const PLAN_WHOLE = ['health.split', 'health.restNote', 'health.nutrition'];
 function applyPlan(P) {
   const D = P.data || {}, sum = [];
   try { localStorage.setItem(NS + '_before_plan', JSON.stringify(state)); } catch {}
-  for (const k of PLAN_LISTS) if (Array.isArray(D[k])) { setPath(state, k, JSON.parse(JSON.stringify(D[k]))); sum.push(k.split('.').pop()); }
+  const upsert = P.mode === 'update';
+  for (const k of PLAN_LISTS) if (Array.isArray(D[k])) {
+    let next = JSON.parse(JSON.stringify(D[k]));
+    if (upsert) { const ids = new Set(next.map(x => x.id)); next = [...next, ...(getPath(state, k) || []).filter(x => !ids.has(x.id))]; }
+    setPath(state, k, next); sum.push(k.split('.').pop());
+  }
   for (const k of PLAN_WHOLE) if (D[k] !== undefined) setPath(state, k, JSON.parse(JSON.stringify(D[k])));
   if (Array.isArray(D.notes)) { const titles = new Set(D.notes.map(n => String(n.title).toLowerCase())); state.notes = [...state.notes.filter(n => !titles.has(String(n.title).toLowerCase())), ...D.notes.map(n => ({ pinned: false, ...n, updated: Date.now() }))]; sum.push('notes'); }
   if (D.year && typeof D.year === 'object') { Object.assign(state.year, D.year); sum.push('year'); }
@@ -3371,7 +3587,7 @@ $('#importFile').addEventListener('change', e => {
       const obj = JSON.parse(rd.result);
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Not a planner file.');
       if (obj.kind === PLAN_KIND) {
-        if (!confirm(`Load your personal plan${obj.title ? ` “${obj.title}”` : ''}?\n\nIt replaces these sections with the plan: habits, to-dos, quit streaks, goals, classes, deadlines, projects, calendar, bills, savings, meals, medications, workouts and weekly targets. Your daily logs and notes stay.\n\nA copy of your current data is kept on this device first.`)) return;
+        if (obj.mode === 'update' ? !confirm(`Apply update “${obj.title || 'plan update'}”?\n\nIt adds or updates: ${Object.keys(obj.data || {}).map(x => x.split('.').pop()).join(', ')}. Everything you've logged stays.`) : !confirm(`Load your personal plan${obj.title ? ` “${obj.title}”` : ''}?\n\nIt replaces these sections with the plan: habits, to-dos, quit streaks, goals, classes, deadlines, projects, calendar, bills, savings, meals, medications, workouts and weekly targets. Your daily logs and notes stay.\n\nA copy of your current data is kept on this device first.`)) return;
         const clock = state._clock; const sum = applyPlan(obj); if (clock) state._clock = clock;
         applyTheme(); commit(); flush(); toast('✓ Plan loaded: ' + sum.length + ' sections updated'); return;
       }
