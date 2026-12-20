@@ -1,6 +1,6 @@
 // Planner 2027 — service worker: makes the app open instantly and work offline.
 // Your planner data is never cached here (it lives in the browser and in Supabase).
-const CACHE = 'planner-2027-v4';
+const CACHE = 'planner-2027-v5';
 const SHELL = [
   './',
   './index.html',
