@@ -1002,6 +1002,22 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .nlead{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .nst{font-size:12px}.nst.ok{color:var(--good)}.nst.bad{color:var(--bad)}
 .nbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;font-size:13.5px}
+/* reminder schedule */
+.rmds{display:flex;flex-direction:column}
+.rmd{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rmd:first-child{border-top:0}
+.rk{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rt2{display:flex;flex-direction:column;min-width:0}.rt2 b{font-size:13.5px;font-weight:650}.rt2 small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtime{display:flex;align-items:center;gap:4px}.rtime .field{width:112px;padding:5px 8px}
+.rtime .xsp{width:24px;display:inline-block}
+.rmd.past{opacity:.5}.rmd.off{opacity:.45}.rmd.off .rt2 b{text-decoration:line-through}
+.sbtn.bell{font-size:13px}.sbtn.bell.on{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.nrow small .cin,.nrow small select.cin{width:auto;padding:2px 6px;margin:0 2px;font-size:12px}
+.pushbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid var(--line);margin-bottom:12px}
+.pushbox>div{display:flex;flex-direction:column;gap:2px}.pushbox b{font-size:13.5px}.pushbox small{font-size:12px;color:var(--muted)}
+.pushbox.ok{border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.pushbox.warn2{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:var(--accent-soft)}
+@media (max-width:580px){.rmd{grid-template-columns:minmax(0,1fr) auto}.rk{display:none}.rtime .field{width:100px}}
 </style>
 </head>
 <body>
@@ -2121,29 +2137,36 @@ function renderWorkout() {
 /* =========================================================
    REMINDERS — notifications with sound for meds, meals, workout, water, tasks, bedtime
    ========================================================= */
-const NOTIF0 = { on: false, meds: true, meals: true, workout: true, workoutTime: '', water: true, tasks: true, bed: true, lead: 0, sound: true };
-const nset = () => Object.assign({}, NOTIF0, state.settings.notif || {});
+const NOTIF0 = { on: false, meds: true, meals: true, workout: true, workoutTime: '', water: true, waterEvery: 2, waterFrom: '', waterTo: '', tasks: true, bed: true, bedBefore: 30, lead: 0, sound: true, push: true, ovr: {} };
+const nset = () => { const S = Object.assign({}, NOTIF0, state.settings.notif || {}); S.ovr = Object.assign({}, S.ovr || {}); return S; };
 const notifOK = () => 'Notification' in window && Notification.permission === 'granted';
 const hm2d = (t, base = new Date()) => { const [h, m] = String(t).split(':').map(Number); const d = new Date(base); d.setHours(h || 0, m || 0, 0, 0); return d; };
-/* Everything that should ping today, each re-checked at fire time so finished items stay quiet. */
-function reminderList(now = new Date()) {
-  const S = nset(), k = key(now), D = dayOf(k), lead = (+S.lead || 0) * 60000, out = [];
-  const add = (id, at, title, body, still) => out.push({ id: k + ':' + id, at: new Date(at.getTime() - lead), title, body, still });
+const d2hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+/* Everything that should ping on a day. Each item has a stable id (b) so you can move or mute it;
+   still() is re-checked at fire time so finished items stay quiet. */
+function reminderList(now = new Date(), all = false) {
+  const S = nset(), k = key(now), lead = (+S.lead || 0) * 60000, out = [];
+  const add = (b, kind, at, title, body, still) => {
+    const o = S.ovr[b], off = o === 'off';
+    if (off && !all) return;
+    const when = o && o !== 'off' ? hm2d(o, now) : new Date(at.getTime() - lead);
+    out.push({ id: k + ':' + b, b, kind, at: when, def: d2hm(new Date(at.getTime() - lead)), moved: !!(o && o !== 'off'), off, title, body, still });
+  };
   if (S.meds) {
     const g = {}; medDoses(now).forEach(x => { if (!x.t) return; (g[x.t] = g[x.t] || []).push(x); });
-    Object.entries(g).forEach(([t, L]) => add('med@' + t, hm2d(t, now), L[0].label ? (/\d/.test(L[0].label) ? L[0].label : `${L[0].label} · ${fmtTime(t)}`) : `Meds & routine · ${fmtTime(t)}`, L.map(x => x.m.name).join(', '), () => L.some(x => !(dayOf(k).meds || {})[x.id])));
+    Object.entries(g).forEach(([t, L]) => add('med@' + t, 'Meds', hm2d(t, now), L[0].label ? (/\d/.test(L[0].label) ? L[0].label : `${L[0].label} · ${fmtTime(t)}`) : `Meds & routine · ${fmtTime(t)}`, L.map(x => x.m.name).join(', '), () => L.some(x => !(dayOf(k).meds || {})[x.id])));
   }
-  if (S.meals) mealsOn(now).forEach(m => { if (m.time) add('meal@' + m.id, hm2d(m.time, now), `${m.slot} · ${fmtTime(m.time)}`, m.plan || 'Time to eat', () => !mealSt(dayOf(k), m.id)); });
-  if (S.workout && S.workoutTime) { const t = todayWorkout(now); if (t) add('workout', hm2d(S.workoutTime, now), `Workout · ${t.name}`, 'Your session is planned for now.', () => { const W = dayOf(k).workout; return !(W && W.done); }); }
-  if (S.tasks) state.todos.forEach(t => { if (!t.done && t.due === k && t.time) add('todo@' + t.id, hm2d(t.time, now), 'To-do · ' + fmtTime(t.time), t.t, () => { const x = state.todos.find(y => y.id === t.id); return x && !x.done; }); });
+  if (S.meals) mealsOn(now).forEach(m => { if (m.time) add('meal@' + m.id, 'Meal', hm2d(m.time, now), `${m.slot} · ${fmtTime(m.time)}`, m.plan || 'Time to eat', () => !mealSt(dayOf(k), m.id)); });
+  if (S.workout && S.workoutTime) { const t = todayWorkout(now); if (t) add('workout', 'Workout', hm2d(S.workoutTime, now), `Workout · ${t.name}`, 'Your session is planned for now.', () => { const W = dayOf(k).workout; return !(W && W.done); }); }
+  if (S.tasks) state.todos.forEach(t => { if (!t.done && t.due === k && t.time) add('todo@' + t.id, 'To-do', hm2d(t.time, now), 'To-do · ' + fmtTime(t.time), t.t, () => { const x = state.todos.find(y => y.id === t.id); return x && !x.done; }); });
   if (S.water) {
-    const T = state.settings.targets.water, wake = state.settings.wake || '07:00', bed = state.settings.bed || '22:30';
-    for (let at = hm2d(wake, now).getTime() + 2 * 36e5; at <= hm2d(bed, now).getTime() - 36e5; at += 2 * 36e5) {
-      const span = hm2d(bed, now) - hm2d(wake, now), due = Math.floor(T * (at - hm2d(wake, now)) / span);
-      add('water@' + at, new Date(at), '💧 Water check', `Aim for about ${due} ${due === 1 ? unitOne(state.settings.waterUnit) : state.settings.waterUnit} by now.`, () => (dayOf(k).water || 0) < due);
+    const T = state.settings.targets.water, from = hm2d(S.waterFrom || state.settings.wake || '07:00', now), to = hm2d(S.waterTo || state.settings.bed || '22:30', now), step = Math.max(.5, +S.waterEvery || 2) * 36e5, span = Math.max(1, to - from);
+    for (let at = from.getTime() + step; at <= to.getTime() - 36e5 + 1; at += step) {
+      const due = Math.max(1, Math.floor(T * (at - from) / span)), d = new Date(at);
+      add('water@' + d2hm(d), 'Water', d, '💧 Water check', `Aim for about ${due} ${due === 1 ? unitOne(state.settings.waterUnit) : state.settings.waterUnit} by now.`, () => (dayOf(k).water || 0) < due);
     }
   }
-  if (S.bed && state.settings.bed) add('bed', new Date(hm2d(state.settings.bed, now) - 30 * 6e4), '🌙 Wind down', `Lights out at ${fmtTime(state.settings.bed)}. Put the phone away soon.`, () => true);
+  if (S.bed && state.settings.bed) add('bed', 'Bedtime', new Date(hm2d(state.settings.bed, now) - (+S.bedBefore || 30) * 6e4 + lead), '🌙 Wind down', `Lights out at ${fmtTime(state.settings.bed)}. Put the phone away soon.`, () => true);
   return out.sort((a, b) => a.at - b.at);
 }
 function chime() {
@@ -2154,10 +2177,10 @@ function chime() {
       const t = A.currentTime + t0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + .5); o.start(t); o.stop(t + .55); });
   } catch (e) {}
 }
-async function notify(title, body, tag) {
+async function notify(title, body, tag, inAppOnly) {
   chime();
   if (document.visibilityState === 'visible') toast(`🔔 ${title} — ${body}`);
-  if (!notifOK()) return;
+  if (!notifOK() || inAppOnly) return;
   const opt = { body, tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [180, 80, 180], silent: !nset().sound, data: { url: location.pathname + '#today' } };
   try { const r = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration(); if (r) { await r.showNotification(title, opt); return; } } catch (e) {}
   try { new Notification(title, opt); } catch (e) {}
@@ -2170,30 +2193,102 @@ function reminderTick() {
   if (fired._d !== k) fired = { _d: k };
   reminderList(now).forEach(r => {
     if (fired[r.id] || r.at > now || now - r.at > 20 * 6e4) return; /* on time, or up to 20 min late (e.g. phone was asleep) */
-    fired[r.id] = 1; if (r.still()) notify(r.title, r.body, r.id);
+    fired[r.id] = 1; if (r.still()) notify(r.title, r.body, r.id, PUSH.active);
   });
   localStorage.setItem(FIRED, JSON.stringify(fired));
 }
 setInterval(reminderTick, 30000); setTimeout(reminderTick, 4000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reminderTick(); });
 function reminderCardHTML() {
-  const S = nset(), perm = 'Notification' in window ? Notification.permission : 'unsupported', up = reminderList().filter(r => r.at > new Date() && r.still()).slice(0, 5);
+  const S = nset(), perm = 'Notification' in window ? Notification.permission : 'unsupported', now = new Date();
   const iosNoPwa = /iphone|ipad|ipod/i.test(navigator.userAgent) && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches);
-  const cb = (f, l, sub) => `<label class="nrow"><input type="checkbox" data-ch="notif" data-f="${f}" ${S[f] ? 'checked' : ''} ${S.on ? '' : 'disabled'}><span><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+  const dis = S.on ? '' : 'disabled';
+  const cb = (f, l, sub) => `<label class="nrow"><input type="checkbox" data-ch="notif" data-f="${f}" ${S[f] ? 'checked' : ''} ${dis}><span><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</span></label>`;
   const status = perm === 'granted' ? '<span class="nst ok">● Allowed on this device</span>' : perm === 'denied' ? '<span class="nst bad">● Blocked on this device — allow notifications for this site in your browser or phone settings</span>' : perm === 'unsupported' ? '<span class="nst bad">● This browser can’t show notifications</span>' : '<span class="nst">● Not allowed yet on this device</span>';
+  const P = pushStatus();
+  const list = S.on ? reminderList(now, true) : [];
+  const rows = list.map(r => { const past = r.at < now && !r.off, done = !r.off && !r.still();
+    return `<div class="rmd ${r.off ? 'off' : ''} ${past ? 'past' : ''}"><span class="rk">${esc(r.kind)}</span><span class="rt2"><b>${esc(r.title)}</b><small>${esc(r.body.slice(0, 110))}${done ? ' · ✓ done' : ''}</small></span>
+      <span class="rtime"><input class="field sm num" type="time" value="${d2hm(r.at)}" data-ch="notifTime" data-b="${esc(r.b)}" ${r.off ? 'disabled' : ''} aria-label="Reminder time for ${esc(r.title)}">${r.moved ? `<button class="x" data-act="notifReset" data-b="${esc(r.b)}" title="Back to ${fmtTime(r.def)}" aria-label="Reset time">↺</button>` : '<span class="xsp"></span>'}
+      <button class="sbtn bell ${r.off ? '' : 'on'}" data-act="notifMute" data-b="${esc(r.b)}" title="${r.off ? 'Turn this reminder back on' : 'Mute this reminder'}" aria-label="${r.off ? 'Unmute' : 'Mute'}">${r.off ? '🔕' : '🔔'}</button></span></div>`; }).join('');
   return `<section class="card wide" id="reminders"><div class="card-h"><h3>Reminders & notifications</h3><div class="meta">${status}</div></div>
     <div class="row wrap" style="gap:10px;margin-bottom:12px">
       <button class="btn ${S.on ? '' : 'primary'}" data-act="notifToggle">${S.on ? 'Turn reminders off' : '🔔 Turn on reminders'}</button>
       ${S.on && perm !== 'granted' && perm !== 'unsupported' ? '<button class="btn primary" data-act="notifPerm">Allow on this device</button>' : ''}
-      <button class="btn" data-act="notifTest" ${S.on ? '' : 'disabled'}>Send a test</button>
+      <button class="btn" data-act="notifTest" ${dis}>Send a test</button>
       <label class="nrow inl"><input type="checkbox" data-ch="notif" data-f="sound" ${S.sound ? 'checked' : ''}><span><b>Sound</b></span></label>
-      <label class="nlead">Remind me <select class="field sm" data-ch="notif" data-f="lead">${[[0, 'on time'], [5, '5 min early'], [10, '10 min early'], [15, '15 min early']].map(([v, l]) => `<option value="${v}" ${+S.lead === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    ${iosNoPwa ? '<p class="warn">On iPhone, reminders only work after you add this site to your Home Screen (Share → Add to Home Screen) and open it from there.</p>' : ''}
-    <div class="ngrid">${cb('meds', 'Meds & routine', 'at each dose time')}${cb('meals', 'Meals', 'at each planned meal time')}${cb('tasks', 'To-dos with a time', 'e.g. “Call home 7pm”')}${cb('water', 'Water', 'every 2 hours if you’re behind')}${cb('bed', 'Bedtime', '30 min before lights out')}
-      <label class="nrow"><input type="checkbox" data-ch="notif" data-f="workout" ${S.workout ? 'checked' : ''} ${S.on ? '' : 'disabled'}><span><b>Workout</b><small>on workout days at <input class="cin" type="time" data-ch="notif" data-f="workoutTime" value="${esc(S.workoutTime)}" ${S.on ? '' : 'disabled'} aria-label="Workout reminder time"></small></span></label></div>
-    ${S.on ? `<div class="grp" style="margin-top:14px">Coming up today</div>${up.map(r => `<div class="pr"><span>${esc(r.title)}<small class="muted" style="display:block;font-size:11.5px">${esc(r.body.slice(0, 90))}</small></span><b class="num" style="font-weight:600">${fmtTime(pad(r.at.getHours()) + ':' + pad(r.at.getMinutes()))}</b></div>`).join('') || '<div class="empty-s">Nothing else to remind you about today.</div>'}` : ''}
-    <p class="hint">Reminders come from this app, so keep it installed on your phone and open it at least once a day; they arrive while it's open or running in the background. Finished items don't ping. Each device needs its own “Allow”.</p></section>`;
+      <label class="nlead">Default timing <select class="field sm" data-ch="notif" data-f="lead">${[[0, 'on time'], [5, '5 min early'], [10, '10 min early'], [15, '15 min early'], [30, '30 min early']].map(([v, l]) => `<option value="${v}" ${+S.lead === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <div class="pushbox ${P.cls}"><div><b>${P.title}</b><small>${P.sub}</small></div>${P.btn}</div>
+    ${iosNoPwa ? '<p class="warn">On iPhone, notifications only work after you add this site to your Home Screen (Share → Add to Home Screen) and open it from there.</p>' : ''}
+    <div class="ngrid">${cb('meds', 'Meds & routine', 'at each dose time')}${cb('meals', 'Meals', 'at each planned meal time')}${cb('tasks', 'To-dos with a time', 'e.g. “Call home 7pm”')}
+      <label class="nrow"><input type="checkbox" data-ch="notif" data-f="workout" ${S.workout ? 'checked' : ''} ${dis}><span><b>Workout</b><small>on workout days at <input class="cin" type="time" data-ch="notif" data-f="workoutTime" value="${esc(S.workoutTime)}" ${dis} aria-label="Workout reminder time"></small></span></label>
+      <label class="nrow"><input type="checkbox" data-ch="notif" data-f="water" ${S.water ? 'checked' : ''} ${dis}><span><b>Water</b><small>every <select class="cin" data-ch="notif" data-f="waterEvery" ${dis}>${[1, 1.5, 2, 3].map(v => `<option value="${v}" ${+S.waterEvery === v ? 'selected' : ''}>${v} h</option>`).join('')}</select> from <input class="cin" type="time" data-ch="notif" data-f="waterFrom" value="${esc(S.waterFrom || state.settings.wake || '07:00')}" ${dis} aria-label="Water reminders from"> to <input class="cin" type="time" data-ch="notif" data-f="waterTo" value="${esc(S.waterTo || state.settings.bed || '22:30')}" ${dis} aria-label="Water reminders until">, only if you're behind</small></span></label>
+      <label class="nrow"><input type="checkbox" data-ch="notif" data-f="bed" ${S.bed ? 'checked' : ''} ${dis}><span><b>Bedtime</b><small><select class="cin" data-ch="notif" data-f="bedBefore" ${dis}>${[15, 30, 45, 60].map(v => `<option value="${v}" ${+S.bedBefore === v ? 'selected' : ''}>${v} min</option>`).join('')}</select> before lights out at <input class="cin" type="time" data-ch="bedTime" value="${esc(state.settings.bed || '')}" ${dis} aria-label="Lights out time"></small></span></label></div>
+    ${S.on ? `<div class="grp" style="margin-top:16px;display:flex;justify-content:space-between"><span>Today's reminders · change any time</span>${Object.keys(S.ovr).length ? '<button class="link" style="margin:0" data-act="notifResetAll">Reset all times</button>' : ''}</div>
+      <div class="rmds">${rows || '<div class="empty-s">No reminders today.</div>'}</div>
+      <p class="hint">A changed time sticks for every day (e.g. move the 8:30 AM eye drops to 8:20 AM). 🔕 mutes just that reminder. Dose and meal times themselves are edited in Health.</p>` : ''}
+  </section>`;
 }
+/* =========================================================
+   PUSH — reminders that reach the lock screen even when the app is closed.
+   This device subscribes with the browser's push service; upcoming reminders
+   (today + tomorrow) are written to your own Supabase table, and a scheduled
+   Supabase function sends each one at its time. See supabase/push.sql.
+   ========================================================= */
+const PUSH = { active: false, sub: null, err: '', timer: null, last: '' };
+const vapidKey = () => String((window.PLANNER_CONFIG || {}).vapidPublicKey || '').trim();
+const b64uToU8 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const p = s.length % 4 ? '='.repeat(4 - s.length % 4) : ''; return Uint8Array.from(atob(s + p), c => c.charCodeAt(0)); };
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function pushStatus() {
+  const S = nset();
+  if (!S.on) return { cls: 'mute', title: 'Lock-screen notifications', sub: 'Turn on reminders first.', btn: '' };
+  if (!pushSupported()) return { cls: 'mute', title: 'Lock-screen notifications aren’t available here', sub: 'This browser can only remind you while the app is open. On iPhone, add the site to your Home Screen first.', btn: '' };
+  if (!vapidKey()) return { cls: 'mute', title: 'Lock-screen notifications: not set up yet', sub: 'Finish the one-time server setup (supabase/push.sql) to get reminders when the app is closed.', btn: '' };
+  if (!SYNC.user) return { cls: 'mute', title: 'Lock-screen notifications need sign-in', sub: 'Sign in under Account & Sync so the server knows when to remind you.', btn: '' };
+  if (PUSH.active) return { cls: 'ok', title: '✓ Lock-screen notifications are on for this device', sub: PUSH.err ? 'Last update failed: ' + esc(PUSH.err) : `Reminders arrive like a normal app notification, even when the planner is closed.${PUSH.last ? ' Schedule updated ' + PUSH.last + '.' : ''}`, btn: '<span class="row"><button class="btn sm primary" data-act="pushTest">Test (arrives in ~1 min)</button><button class="btn sm" data-act="pushOff">Turn off here</button></span>' };
+  return { cls: 'warn2', title: 'Get reminders when the app is closed', sub: PUSH.err ? esc(PUSH.err) : 'Notification panel and lock screen, like a normal app.', btn: '<button class="btn sm primary" data-act="pushOn">Turn on for this device</button>' };
+}
+async function pushReg() { return navigator.serviceWorker.getRegistration() || navigator.serviceWorker.ready; }
+async function pushInit() {
+  if (!pushSupported() || !vapidKey()) return;
+  try { const r = await pushReg(); const sub = r && await r.pushManager.getSubscription(); PUSH.sub = sub; PUSH.active = !!sub && nset().on && nset().push !== false; if (PUSH.active) pushSaveSub(); } catch (e) {}
+}
+async function pushEnable() {
+  PUSH.err = '';
+  try {
+    if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') throw new Error('Notifications are blocked — allow them for this site in your phone settings.');
+    const r = await pushReg(); if (!r) throw new Error('The app needs one reload first. Refresh and try again.');
+    PUSH.sub = await r.pushManager.getSubscription() || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(vapidKey()) });
+    await pushSaveSub(true);
+    const S = nset(); S.push = true; state.settings.notif = S;
+    PUSH.active = true; toast('🔔 Lock-screen notifications on'); commit(); pushQueueSoon(0);
+  } catch (e) { PUSH.err = e.message || String(e); toast(PUSH.err, true); render(); }
+}
+async function pushDisable() {
+  try { if (PUSH.sub) { const ep = PUSH.sub.endpoint; await PUSH.sub.unsubscribe(); if (SYNC.client && SYNC.user) await SYNC.client.from('push_subs').delete().eq('endpoint', ep); } } catch (e) {}
+  PUSH.sub = null; PUSH.active = false; toast('Lock-screen notifications off on this device'); render();
+}
+async function pushSaveSub(strict) {
+  if (!PUSH.sub || !SYNC.client || !SYNC.user) { if (strict) throw new Error('Sign in under Account & Sync first.'); return; }
+  const j = PUSH.sub.toJSON();
+  const { error } = await SYNC.client.from('push_subs').upsert({ endpoint: j.endpoint, user_id: SYNC.user.id, sub: j, device: DEVICE_ID, updated_at: new Date().toISOString() }, { onConflict: 'endpoint' });
+  if (error) { if (strict) throw new Error(/relation|does not exist|schema cache/i.test(error.message) ? 'Server setup isn’t finished — run supabase/push.sql first.' : error.message); PUSH.err = error.message; }
+}
+function pushQueueSoon(ms = 4000) { clearTimeout(PUSH.timer); PUSH.timer = setTimeout(pushQueueNow, ms); }
+async function pushQueueNow() {
+  if (!SYNC.client || !SYNC.user || !vapidKey()) return;
+  const S = nset(); if (!S.on) return;
+  const now = new Date(), uidv = SYNC.user.id;
+  const rows = [...reminderList(now), ...reminderList(addDays(now, 1))].filter(r => r.at > now && r.still())
+    .map(r => ({ user_id: uidv, id: r.id, fire_at: r.at.toISOString(), title: r.title.slice(0, 120), body: r.body.slice(0, 240), sent_at: null }));
+  try {
+    const del = await SYNC.client.from('push_queue').delete().eq('user_id', uidv).is('sent_at', null).gt('fire_at', now.toISOString()).not('id', 'like', 'test:%');
+    if (del.error) throw del.error;
+    if (rows.length) { const ins = await SYNC.client.from('push_queue').upsert(rows, { onConflict: 'user_id,id' }); if (ins.error) throw ins.error; }
+    PUSH.err = ''; PUSH.last = fmtTime(d2hm(new Date()));
+  } catch (e) { PUSH.err = /relation|does not exist|schema cache/i.test(e.message || '') ? 'Server setup isn’t finished — run supabase/push.sql.' : (e.message || String(e)); }
+}
+setInterval(() => pushQueueSoon(0), 30 * 60000);
 function renderWeek() {
   const mon = ui.weekStart, sun = addDays(mon, 6), tk = todayKey();
   const cols = Array.from({ length: 7 }, (_, i) => {
@@ -2668,6 +2763,16 @@ const ACT = {
     toast(p === 'granted' ? '🔔 Reminders on' : 'Reminders on — but notifications are blocked on this device', p !== 'granted');
   },
   notifPerm: async () => { if (!('Notification' in window)) return; const p = await Notification.requestPermission(); toast(p === 'granted' ? '🔔 Allowed on this device' : 'Not allowed — check your browser settings', p !== 'granted'); render(); },
+  notifReset: el => { const S = nset(); delete S.ovr[el.dataset.b]; state.settings.notif = S; commit(); },
+  notifResetAll: () => { const S = nset(); S.ovr = {}; state.settings.notif = S; toast('All reminder times reset'); commit(); },
+  notifMute: el => { const S = nset(), b = el.dataset.b; if (S.ovr[b] === 'off') delete S.ovr[b]; else S.ovr[b] = 'off'; state.settings.notif = S; commit(); },
+  pushOn: () => pushEnable(),
+  pushOff: () => pushDisable(),
+  pushTest: async () => {
+    if (!SYNC.client || !SYNC.user) return;
+    const at = new Date(Date.now() + 60000), { error } = await SYNC.client.from('push_queue').upsert({ user_id: SYNC.user.id, id: 'test:' + Date.now(), fire_at: at.toISOString(), title: 'Planner 2027', body: 'Lock-screen reminders work. 🎉', sent_at: null }, { onConflict: 'user_id,id' });
+    toast(error ? 'Could not queue the test: ' + error.message : 'Test queued — lock your phone; it should arrive in about a minute', !!error);
+  },
   nbHide: () => { ui.nbHide = true; render(); },
   notifTest: () => notify('Planner 2027', 'Reminders are working. 🎉', 'test'),
   tdAddBtn: el => { const i = el.parentElement.querySelector('input'); if (!i.value.trim()) { i.focus(); return; } const v = i.value; i.value = ''; EN.tdAddToday(v, i); },
@@ -2780,7 +2885,9 @@ const CH = {
   tdPri: el => { const t = byId('todos', el.dataset.id); if (t) { t.pri = +el.value || 0; commit(); } },
   tdRepeat: el => { const t = byId('todos', el.dataset.id); if (t) { t.repeat = el.value; if (t.repeat && !t.due) t.due = todayKey(); commit(); } },
   tdStudy: el => { state.settings.tdStudy = el.checked; commit(); },
-  notif: el => { const S = nset(), f = el.dataset.f; S[f] = el.type === 'checkbox' ? el.checked : f === 'lead' ? +el.value : el.value; state.settings.notif = S; commit(); },
+  notif: el => { const S = nset(), f = el.dataset.f; S[f] = el.type === 'checkbox' ? el.checked : ['lead', 'waterEvery', 'bedBefore'].includes(f) ? +el.value : el.value; state.settings.notif = S; commit(); },
+  notifTime: el => { const S = nset(); if (el.value) S.ovr[el.dataset.b] = el.value; state.settings.notif = S; toast('Reminder moved to ' + fmtTime(el.value)); commit(); },
+  bedTime: el => { state.settings.bed = parseTimeStr(el.value) || ''; commit(); },
   habitKind: el => { const h = byId('habits', el.dataset.id); if (h) { if (el.value === 'amount') { h.kind = 'amount'; delete h.auto; h.weekTarget = h.weekTarget || 1; h.unit = h.unit || 'h'; } else if (el.value === 'count') { h.kind = 'count'; delete h.auto; h.times = h.times || 2; } else delete h.kind; commit(); } }
 };
 
@@ -4114,7 +4221,7 @@ async function syncPushNow() {
     if (++SYNC.conflicts > 4) { SYNC.conflicts = 0; syncFail(new Error('Kept clashing with another device — press Sync now')); return; }
     return syncPull(true);
   }
-  SYNC.conflicts = 0; SYNC.meta.dirty = SYNC.seq !== seq0; SYNC.meta.lastSync = Date.now(); saveMeta(); setSync('synced');
+  SYNC.conflicts = 0; SYNC.meta.dirty = SYNC.seq !== seq0; SYNC.meta.lastSync = Date.now(); saveMeta(); setSync('synced'); pushQueueSoon();
   if (SYNC.pendingPull) { SYNC.pendingPull = false; SYNC.again = false; return syncPull(); }
   if (SYNC.again || SYNC.meta.dirty) { SYNC.again = false; syncQueue(); }
 }
@@ -4137,7 +4244,7 @@ function syncPullSoon() { if (isTyping()) { SYNC.pendingPull = true; return; } s
 function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.async = true; el.onload = () => res(); el.onerror = () => rej(new Error('Could not load the sync library')); document.head.appendChild(el); }); }
 function setUser(u) {
   const prev = SYNC.user && SYNC.user.id, next = u && u.id;
-  SYNC.user = u || null;
+  SYNC.user = u || null; if (SYNC.user) setTimeout(() => { pushInit(); pushQueueSoon(1500); }, 500);
   if (prev !== next) {
     if (next) {
       if (SYNC.meta.user !== next) { SYNC.meta = { version: 0, dirty: false, lastSync: 0, user: next }; saveMeta(); }

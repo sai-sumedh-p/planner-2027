@@ -5,5 +5,7 @@
 // Leave both empty to use the planner offline on a single device.
 window.PLANNER_CONFIG = {
   supabaseUrl: 'https://wettcspsapnoypbfwgbu.supabase.co',
-  supabaseAnonKey: 'sb_publishable_09KZ2vPqhMMnSrjKDMdPMg_TRk9uQxd'
+  supabaseAnonKey: 'sb_publishable_09KZ2vPqhMMnSrjKDMdPMg_TRk9uQxd',
+  // Public half of the push-notification key pair (safe to share). Leave empty to skip lock-screen reminders.
+  vapidPublicKey: 'BCj0xJjrmTsCwxeKu2M_yvIE7Ev4co5bHPAmLDN3APeLgoaN0D-0RB14do1jZiP9_-haWDKfrZG5q9S8Wwe2R2M'
 };

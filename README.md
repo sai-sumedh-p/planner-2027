@@ -110,6 +110,18 @@ It already works at this point, with data saved on each device separately.
 
 > **Never** put the `secret` / `service_role` key in this project. The publishable key is designed to be public; the database rules make sure each account can only reach its own data.
 
+### Optional: lock-screen reminders (push notifications)
+
+Reminders work out of the box while the app is open. To also get them on your phone's lock screen when the app is closed:
+
+1. Make a key pair: `npx web-push generate-vapid-keys`. Put the **public** key in `config.js` as `vapidPublicKey`.
+2. In Supabase → Edge Functions, create a function named `send-reminders` from `supabase/functions/send-reminders/index.ts` and turn off "Verify JWT".
+3. Add the function secrets `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (your site URL) and `CRON_SECRET` (any long random text).
+4. Edit the two placeholders at the bottom of `supabase/push.sql` and run it in the SQL Editor. It adds the tables and an every-minute schedule.
+5. In the app: **Me → Reminders & notifications → Turn on for this device**.
+
+The private key and cron secret only live in your Supabase secrets — never commit them.
+
 ## Privacy & security
 
 - **Your planner data is never stored in this repository.** It lives on your device (browser storage) and, if you turn on sync, in **your own** Supabase project.
