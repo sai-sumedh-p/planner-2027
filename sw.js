@@ -1,6 +1,6 @@
 // Planner 2027 — service worker: makes the app open instantly and work offline.
 // Your planner data is never cached here (it lives in the browser and in Supabase).
-const CACHE = 'planner-2027-v8';
+const CACHE = 'planner-2027-v9';
 const SHELL = [
   './',
   './index.html',
@@ -50,4 +50,14 @@ self.addEventListener('fetch', event => {
   if (url.hostname === 'cdn.jsdelivr.net') {
     event.respondWith(caches.match(req).then(r => r || fetch(req).then(res => putInCache(req, res))));
   }
+});
+
+// Tapping a reminder opens (or focuses) the planner.
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './#today', self.location).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const c = list.find(w => 'focus' in w);
+    return c ? c.focus() : self.clients.openWindow(url);
+  }));
 });
