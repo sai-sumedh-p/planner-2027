@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
     .order("fire_at").limit(500);
   if (error) return new Response(error.message, { status: 500 });
 
-  let sent = 0;
+  let sent = 0, failed = 0, lastError = "";
   const users = [...new Set((due ?? []).map((r) => r.user_id))];
   for (const uid of users) {
     const { data: subs } = await db.from("push_subs").select("endpoint,sub").eq("user_id", uid);
@@ -40,6 +40,7 @@ Deno.serve(async (req) => {
           sent++;
         } catch (e) {
           const code = (e as { statusCode?: number }).statusCode;
+          failed++; lastError = `${code ?? ""} ${(e as Error).message ?? e}`.slice(0, 200);
           if (code === 404 || code === 410) await db.from("push_subs").delete().eq("endpoint", s.endpoint); // device unsubscribed
         }
       }
@@ -47,5 +48,5 @@ Deno.serve(async (req) => {
   }
   // Tidy up: forget reminders sent more than two days ago.
   await db.from("push_queue").delete().lt("fire_at", new Date(now.getTime() - 2 * 864e5).toISOString());
-  return new Response(JSON.stringify({ due: due?.length ?? 0, sent }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ due: due?.length ?? 0, sent, failed, lastError }), { headers: { "Content-Type": "application/json" } });
 });

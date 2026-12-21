@@ -2271,6 +2271,7 @@ async function pushDisable() {
 async function pushSaveSub(strict) {
   if (!PUSH.sub || !SYNC.client || !SYNC.user) { if (strict) throw new Error('Sign in under Account & Sync first.'); return; }
   const j = PUSH.sub.toJSON();
+  await SYNC.client.from('push_subs').delete().eq('user_id', SYNC.user.id).eq('device', DEVICE_ID).neq('endpoint', j.endpoint); /* one registration per device */
   const { error } = await SYNC.client.from('push_subs').upsert({ endpoint: j.endpoint, user_id: SYNC.user.id, sub: j, device: DEVICE_ID, updated_at: new Date().toISOString() }, { onConflict: 'endpoint' });
   if (error) { if (strict) throw new Error(/relation|does not exist|schema cache/i.test(error.message) ? 'Server setup isn’t finished — run supabase/push.sql first.' : error.message); PUSH.err = error.message; }
 }

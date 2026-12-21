@@ -39,6 +39,8 @@ create policy "Own push queue" on public.push_queue
 
 grant select, insert, update, delete on public.push_subs, public.push_queue to authenticated;
 revoke all on public.push_subs, public.push_queue from anon;
+-- The send-reminders function runs as service_role and needs these too.
+grant select, insert, update, delete on public.push_subs, public.push_queue to service_role;
 
 -- Size guard: at most 500 queued reminders per account.
 create or replace function public.push_queue_limit() returns trigger language plpgsql as $$
