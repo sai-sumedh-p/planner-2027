@@ -36,11 +36,14 @@ Most planners only cover tasks. Student life also means classes, deadlines, grou
 
 | | |
 | --- | --- |
-| **☀️ Today** | A daily progress ring, top 3 priorities, a time-blocked plan (your classes appear automatically), a brain-dump sorter that turns "dentist tue 4pm" into a calendar entry, water, sleep, movement, mood, energy and stress |
+| **☀️ Today** | What to do right now, with one button to finish it. Then water, push-ups, steps and sleep at a glance, and your whole day in order: meals, medicines, workout, classes and habits |
+| **💪 Training** | Your workout with editable sets, plus a push-up tracker: log a set in one tap, daily goal, streaks, weekly max test and history |
 | **📅 Week** | Seven-day view with classes, due dates, workouts and habit dots. Type "Gym Thu 7am" and it lands on Thursday |
 | **🎓 Study** | Courses and timetable, assignments and exams sorted by urgency, a GPA estimate, project boards (to do / doing / done) and a Pomodoro focus timer that logs time per subject |
 | **💸 Money** | Type "12.50 lunch with Sam" and it picks the category. Monthly budgets, where your money went, daily spending chart, a safe-to-spend-today figure, bills and subscriptions, savings goals |
-| **❤️ Health** | Diet plan with calorie and protein targets, a food log, medication schedule with refill alerts, a weekly gym split with sets, reps and personal records, and a weight trend |
+| **✅ Tasks** | Add a task from any screen. Dates, times, repeats, lists, checklists, notes, search, and one tap to reschedule |
+| **💊 Medicines** | Doses by time with one-tap ticks, stock and refill warnings, courses with end dates, and a 7-day view |
+| **🍽️ Diet** | Meals as planned, swapped or skipped, extra food, daily targets and a meal plan |
 | **🎯 2027** | Word of the year, a life-balance wheel, goals broken into steps, and a 365-day heatmap of your year |
 | **📝 Notes** | A distraction-free scratchpad plus searchable, pinnable notes |
 | **🎨 Me** | 8 themes (dark and light), custom colors, glass blur and corner radius, daily targets, show or hide any card |
@@ -48,6 +51,7 @@ Most planners only cover tasks. Student life also means classes, deadlines, grou
 Also included:
 
 - **Sync:** optional cloud sync between your phone and laptop (Supabase). If you edit different things on two devices while offline, both edits are kept.
+- **Focus timer:** a Pomodoro timer in the header of every screen, with a full-screen mode.
 - **Installable:** add it to your home screen and it opens full-screen like a native app.
 - **Offline-first:** it works without internet, and changes sync when you're back online.
 - **Backups:** one-click JSON export and import.
