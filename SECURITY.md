@@ -6,7 +6,7 @@
 - **Row Level Security.** The `planner_state` table only allows a signed-in account to read, insert, update or delete the row whose `user_id` matches its own ID. Signed-out (anon) access is revoked entirely. See [`supabase/schema.sql`](supabase/schema.sql).
 - **Public key only.** `config.js` contains the Supabase *publishable* key, which is designed to be public. The *secret* / `service_role` key must never be added to this project.
 - **Size limit.** Each account's data is capped at 5 MB, so one account can't fill a free database.
-- **No third-party tracking.** No analytics, ads or external fonts.
+- **No third-party tracking.** No analytics, ads or external fonts. A barcode you scan or type is looked up in Open Food Facts; only its number is sent.
 
 ## Reporting a vulnerability
 
