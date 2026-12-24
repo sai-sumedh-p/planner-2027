@@ -1,0 +1,24 @@
+{
+  "name": "planner-2027-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 15 second launch video for Planner 2027, made with Remotion from the real app.",
+  "type": "module",
+  "scripts": {
+    "app": "node scripts/build-app.mjs",
+    "preview": "npm run app && remotion studio src/index.ts",
+    "render": "npm run app && remotion render src/index.ts Promo out/planner-2027-promo.mp4",
+    "cover": "npm run app && remotion still src/index.ts Promo out/cover.png --frame=24",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}
